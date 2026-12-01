@@ -6380,18 +6380,6 @@
         "experience": "9 yrs"
       },
       {
-        "id": 950065,
-        "name": "Tony",
-        "surname": "Bradley",
-        "number": "13",
-        "position": "C",
-        "height": "6' 10\"",
-        "weight": "248 lbs",
-        "birthDate": "1998-01-08",
-        "birthPlace": "Bartow, Florida, United States",
-        "experience": "9 yrs"
-      },
-      {
         "id": 1071928,
         "name": "Mo",
         "surname": "Bamba",
@@ -6426,6 +6414,18 @@
         "birthDate": "2000-05-23",
         "birthPlace": "Norman, Oklahoma, United States",
         "experience": "7 yrs"
+      },
+      {
+        "id": 1232020,
+        "name": "Cam",
+        "surname": "Thomas",
+        "number": "24",
+        "position": "SG",
+        "height": "6' 3\"",
+        "weight": "210 lbs",
+        "birthDate": "2001-10-13",
+        "birthPlace": "Yokosuka, Virginia, Japan",
+        "experience": "5 yrs"
       },
       {
         "id": 1324350,
