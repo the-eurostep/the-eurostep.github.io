@@ -342,6 +342,18 @@
     ],
     "MIL": [
       {
+        "code": "015557",
+        "name": "ZE'RIK",
+        "surname": "ONYEMA",
+        "number": "12",
+        "position": "Center",
+        "height": 206,
+        "weight": 107,
+        "nationality": "United States of America",
+        "birthDate": "2001-10-31T00:00:00",
+        "image": ""
+      },
+      {
         "code": "014783",
         "name": "GARRISON",
         "surname": "MATHEWS",
@@ -533,7 +545,7 @@
         "weight": 113,
         "nationality": "Mali",
         "birthDate": "2000-12-20T00:00:00",
-        "image": ""
+        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTY8/514fb5ad-7d2b-4755-8933-efe0b08c5c76.png"
       },
       {
         "code": "013403",
