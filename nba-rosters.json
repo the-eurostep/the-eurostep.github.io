@@ -3788,6 +3788,18 @@
         "experience": "9 yrs"
       },
       {
+        "id": 884168,
+        "name": "Dejounte",
+        "surname": "Murray",
+        "number": "5",
+        "position": "PG",
+        "height": "6' 4\"",
+        "weight": "188 lbs",
+        "birthDate": "1996-09-19",
+        "birthPlace": "Seattle, Washington, United States",
+        "experience": "10 yrs"
+      },
+      {
         "id": 887661,
         "name": "Luke",
         "surname": "Kennard",
@@ -3906,18 +3918,6 @@
         "birthDate": "2002-07-14",
         "birthPlace": "Mesa, Arizona, United States",
         "experience": "2 yrs"
-      },
-      {
-        "id": 1271706,
-        "name": "Jalen",
-        "surname": "Green",
-        "number": "4",
-        "position": "SG",
-        "height": "6' 4\"",
-        "weight": "186 lbs",
-        "birthDate": "2002-02-09",
-        "birthPlace": "Merced, California, United States",
-        "experience": "5 yrs"
       },
       {
         "id": 1405622,
@@ -5290,18 +5290,6 @@
         "experience": "18 yrs"
       },
       {
-        "id": 884168,
-        "name": "Dejounte",
-        "surname": "Murray",
-        "number": "5",
-        "position": "PG",
-        "height": "6' 4\"",
-        "weight": "188 lbs",
-        "birthDate": "1996-09-19",
-        "birthPlace": "Seattle, Washington, United States",
-        "experience": "10 yrs"
-      },
-      {
         "id": 1061638,
         "name": "Herbert",
         "surname": "Jones",
@@ -5492,6 +5480,18 @@
         "birthDate": "2006-10-14",
         "birthPlace": "Joliet, Illinois, United States",
         "experience": "1 yr"
+      },
+      {
+        "id": 1271706,
+        "name": "Jalen",
+        "surname": "Green",
+        "number": "4",
+        "position": "SG",
+        "height": "6' 4\"",
+        "weight": "186 lbs",
+        "birthDate": "2002-02-09",
+        "birthPlace": "Merced, California, United States",
+        "experience": "5 yrs"
       }
     ],
     "16": [
