@@ -2,11 +2,19 @@
     "standings": [
         {
             "Team": "OLYMPIACOS B.C.",
-            "GP": 14,
-            "W": 11,
+            "GP": 15,
+            "W": 12,
             "L": 3,
-            "WinPct": ".786",
-            "raw_win_pct": 0.786
+            "WinPct": ".800",
+            "raw_win_pct": 0.8
+        },
+        {
+            "Team": "PANATHINAIKOS B.C.",
+            "GP": 15,
+            "W": 11,
+            "L": 4,
+            "WinPct": ".733",
+            "raw_win_pct": 0.733
         },
         {
             "Team": "VALENCIA BASKET CLUB",
@@ -15,14 +23,6 @@
             "L": 4,
             "WinPct": ".733",
             "raw_win_pct": 0.733
-        },
-        {
-            "Team": "PANATHINAIKOS B.C.",
-            "GP": 14,
-            "W": 10,
-            "L": 4,
-            "WinPct": ".714",
-            "raw_win_pct": 0.714
         },
         {
             "Team": "FENERBAHCE S.K.",
@@ -34,11 +34,11 @@
         },
         {
             "Team": "DUBAI",
-            "GP": 14,
-            "W": 9,
+            "GP": 15,
+            "W": 10,
             "L": 5,
-            "WinPct": ".643",
-            "raw_win_pct": 0.643
+            "WinPct": ".667",
+            "raw_win_pct": 0.667
         },
         {
             "Team": "REAL MADRID BALONCESTO",
@@ -65,14 +65,6 @@
             "raw_win_pct": 0.6
         },
         {
-            "Team": "BC ZALGIRIS",
-            "GP": 14,
-            "W": 8,
-            "L": 6,
-            "WinPct": ".571",
-            "raw_win_pct": 0.571
-        },
-        {
             "Team": "RED STAR BELGRADE",
             "GP": 15,
             "W": 8,
@@ -89,20 +81,20 @@
             "raw_win_pct": 0.533
         },
         {
+            "Team": "BC ZALGIRIS",
+            "GP": 15,
+            "W": 8,
+            "L": 7,
+            "WinPct": ".533",
+            "raw_win_pct": 0.533
+        },
+        {
             "Team": "HAPOEL TEL AVIV B.C.",
             "GP": 15,
             "W": 7,
             "L": 8,
             "WinPct": ".467",
             "raw_win_pct": 0.467
-        },
-        {
-            "Team": "BESIKTAS",
-            "GP": 14,
-            "W": 6,
-            "L": 8,
-            "WinPct": ".429",
-            "raw_win_pct": 0.429
         },
         {
             "Team": "ANADOLU EFES",
@@ -121,20 +113,20 @@
             "raw_win_pct": 0.4
         },
         {
+            "Team": "BESIKTAS",
+            "GP": 15,
+            "W": 6,
+            "L": 9,
+            "WinPct": ".400",
+            "raw_win_pct": 0.4
+        },
+        {
             "Team": "EA7 EMPORIO ARMANI MILANO",
             "GP": 15,
             "W": 5,
             "L": 10,
             "WinPct": ".333",
             "raw_win_pct": 0.333
-        },
-        {
-            "Team": "LDLC ASVEL",
-            "GP": 14,
-            "W": 4,
-            "L": 10,
-            "WinPct": ".286",
-            "raw_win_pct": 0.286
         },
         {
             "Team": "BAYERN MUNCHEN",
@@ -146,6 +138,14 @@
         },
         {
             "Team": "MACCABI RAPYD TEL AVIV",
+            "GP": 15,
+            "W": 4,
+            "L": 11,
+            "WinPct": ".267",
+            "raw_win_pct": 0.267
+        },
+        {
+            "Team": "LDLC ASVEL",
             "GP": 15,
             "W": 4,
             "L": 11,
