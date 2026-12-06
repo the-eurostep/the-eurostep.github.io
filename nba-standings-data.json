@@ -14,11 +14,11 @@
             "raw_gb": 0.0
         },
         {
-            "Team": "DETROIT PISTONS",
-            "W": 14,
-            "L": 7,
-            "WinPct": ".667",
-            "raw_win_pct": 0.667,
+            "Team": "BOSTON CELTICS",
+            "W": 15,
+            "L": 8,
+            "WinPct": ".652",
+            "raw_win_pct": 0.652,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -40,7 +40,7 @@
             "raw_gb": 2.5
         },
         {
-            "Team": "BOSTON CELTICS",
+            "Team": "DETROIT PISTONS",
             "W": 14,
             "L": 8,
             "WinPct": ".636",
@@ -250,11 +250,11 @@
             "raw_gb": 1.5
         },
         {
-            "Team": "PORTLAND TRAIL BLAZERS",
-            "W": 15,
-            "L": 7,
-            "WinPct": ".682",
-            "raw_win_pct": 0.682,
+            "Team": "MEMPHIS GRIZZLIES",
+            "W": 16,
+            "L": 8,
+            "WinPct": ".667",
+            "raw_win_pct": 0.667,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -263,7 +263,7 @@
             "raw_gb": 3.0
         },
         {
-            "Team": "MEMPHIS GRIZZLIES",
+            "Team": "PORTLAND TRAIL BLAZERS",
             "W": 15,
             "L": 8,
             "WinPct": ".652",
