@@ -54,6 +54,35 @@
         footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #4b5563; font-size: 0.85rem; letter-spacing: 1px; z-index: 1; display: flex; justify-content: center; gap: 20px; align-items: center; }
         footer a { color: #6b7280; text-decoration: none; transition: color 0.2s ease; }
         footer a:hover { color: #ffffff; }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 8px; padding: 20px 16px; text-align: center; }
+            .container { margin: 20px auto; padding: 0 12px; gap: 18px; }
+            .page-title { font-size: 1.5rem; }
+            .page-subtitle { font-size: 0.85rem; }
+            .teams-grid { gap: 12px; }
+            .team-card { padding: 14px; gap: 12px; }
+            .team-logo { width: 44px; height: 44px; flex: none; }
+            .team-name { font-size: 0.85rem; min-width: 0; overflow-wrap: break-word; }
+            .roster-header-row { padding: 14px; }
+            .team-info-box h2 { font-size: 1.15rem; overflow-wrap: break-word; }
+            .back-to-teams-btn { min-height: 44px; padding: 10px 14px; }
+            /* Tabella giocatori: # e nome fissi a sinistra, il resto scorre */
+            .table-container { border-radius: 12px; }
+            .roster-table th { padding: 12px 8px; font-size: 0.68rem; letter-spacing: 0.5px; }
+            .roster-table td { padding: 10px 8px; font-size: 0.8rem; }
+            .roster-table th:nth-child(1), .roster-table td:nth-child(1) { position: sticky; left: 0; z-index: 2; width: 36px; min-width: 36px; max-width: 36px; padding-left: 4px; padding-right: 4px; text-align: center; background: #0b0f19; }
+            .roster-table th:nth-child(2), .roster-table td:nth-child(2) { position: sticky; left: 36px; z-index: 2; min-width: 120px; max-width: 120px; white-space: normal; line-height: 1.25; background: #0b0f19; border-right: 2px solid rgba(255, 255, 255, 0.12); }
+            .roster-table th:nth-child(1), .roster-table th:nth-child(2) { background: #0f1624; z-index: 3; }
+        }
+        @media (hover: none) {
+            .brand-container:hover, .team-card:hover, .player-card:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
@@ -114,6 +143,7 @@
     <script>
         let globalData = null;
         let teamsMap = {};
+        let lastTeamsScroll = 0;
 
         async function loadData() {
             try {
@@ -152,8 +182,10 @@
             const team = teamsMap[teamCode];
             if (!team) return;
 
+            lastTeamsScroll = window.scrollY;
             document.getElementById('teamsView').style.display = 'none';
             document.getElementById('rosterView').style.display = 'flex';
+            window.scrollTo(0, 0);
             document.getElementById('selectedTeamTitle').textContent = team.name;
 
             const tbody = document.getElementById('playersTableBody');
@@ -193,6 +225,7 @@
         function showTeamsView() {
             document.getElementById('rosterView').style.display = 'none';
             document.getElementById('teamsView').style.display = 'grid';
+            window.scrollTo(0, lastTeamsScroll);
         }
 
         loadData();
