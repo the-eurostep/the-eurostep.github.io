@@ -402,31 +402,225 @@
             color: #ffffff;
         }
 
+        /* ===== Menu mobile: pulsante ☰ ===== */
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            flex: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            color: #f3f4f6;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Su computer il contenitore non esiste a livello di layout: menu e ricerca restano come prima */
+        .nav-panel {
+            display: contents;
+        }
+
         @media (max-width: 1024px) {
-            .archive-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            /* Intestazione compatta su una riga */
             header {
-                padding: 15px 20px;
-                flex-wrap: wrap;
-                gap: 15px;
+                padding: 6px 16px;
+                gap: 12px;
+            }
+            .brand-logo {
+                height: 40px;
+            }
+            .brand-title-text {
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* Pannello del menu: sotto l'intestazione, a tutta larghezza */
+            .nav-panel {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 12px 16px 20px;
+                background: #030508;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                max-height: calc(100vh - 57px);
+                max-height: calc(100dvh - 57px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            header.menu-open .nav-panel {
+                display: flex;
+            }
+            .nav-panel .header-right {
+                order: -1;
+                width: 100%;
+                margin-bottom: 8px;
             }
             .nav-menu {
-                gap: 20px;
-                order: 3;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
                 width: 100%;
-                justify-content: center;
-                overflow-x: auto;
-                padding-bottom: 5px;
+            }
+            .nav-item {
+                border-top: 1px solid rgba(255, 255, 255, 0.07);
+            }
+            .nav-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 48px;
+                padding: 0 4px;
+                font-size: 0.95rem;
+            }
+            .nav-item.has-sub > .nav-link::after {
+                content: '';
+                width: 8px;
+                height: 8px;
+                margin: -4px 6px 0 0;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                transform: rotate(45deg);
+                transition: transform 0.2s ease;
+            }
+            .nav-item.open > .nav-link::after {
+                margin: 4px 6px 0 0;
+                transform: rotate(-135deg);
+            }
+
+            /* Sottomenu: in colonna, si aprono con un tocco (niente hover) */
+            header .nav-menu .nav-item .dropdown-content {
+                position: static;
+                display: none;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                min-width: 0;
+                padding: 0 0 8px 12px;
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                backdrop-filter: none;
+                transition: none;
+            }
+            header .nav-menu .nav-item.open .dropdown-content {
+                display: block;
+            }
+            .dropdown-content a {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                padding: 0 12px;
+                font-size: 0.95rem;
+                text-align: left;
+            }
+            .dropdown-content a:hover {
+                padding-left: 12px;
+            }
+
+            /* Ricerca: a tutta larghezza, 16px per evitare lo zoom automatico su iPhone */
+            .search-bar-container,
+            .search-bar-container:focus-within {
+                width: 100%;
+                padding: 11px 14px;
+            }
+            .search-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+            .search-input {
+                font-size: 16px;
+            }
+            .archive-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 768px) {
+            .archive-container {
+                margin: 20px auto;
+                padding: 0 16px;
+                gap: 20px;
+            }
+            .archive-title {
+                font-size: 1.5rem;
+            }
+            .filter-buttons {
+                gap: 8px;
+            }
+            .filter-btn {
+                min-height: 44px;
+                padding: 10px 16px;
+            }
             .archive-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
-            .search-bar-container {
-                width: 140px;
+            .archive-img-placeholder {
+                height: auto;
+                aspect-ratio: 16 / 9;
+            }
+            .archive-content {
+                padding: 16px;
+            }
+            .archive-card-title {
+                font-size: 1rem;
+                overflow-wrap: break-word;
+            }
+            .pagination-container {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .page-btn {
+                min-height: 44px;
+                padding: 10px 14px;
+            }
+            .page-info {
+                font-size: 0.8rem;
+            }
+            footer {
+                flex-direction: column;
+                gap: 8px;
+                padding: 20px 16px;
+                margin-top: 30px;
+            }
+        }
+
+        /* Su schermi touch niente effetti "al passaggio del mouse" che restano attivi dopo il tocco */
+        @media (hover: none) {
+            .brand-container:hover,
+            .main-featured-article:hover,
+            .side-article-card:hover,
+            .grid-article-card:hover,
+            .archive-card:hover,
+            .see-more-btn:hover {
+                transform: none;
+                filter: none;
             }
         }
     </style>
@@ -441,63 +635,69 @@
             <span class="brand-title-text">The Eurostep</span>
         </a>
 
-        <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="#" class="nav-link">NBA</a>
-                <div class="dropdown-content">
-                    <a href="see-more-articles.html?category=nba">Articles</a>
-                    <a href="nba-fantasy.html">Fantasy</a>
-                    <a href="nba-stats.html">Stats</a>
-                    <a href="nba-standings.html">Standings</a>
-                    <a href="nba-games.html">Games</a>
-                    <a href="nba-teams-players.html">Teams & Players</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-panel" id="nav-panel">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">NBA</a>
+                    <div class="dropdown-content">
+                        <a href="see-more-articles.html?category=nba">Articles</a>
+                        <a href="nba-fantasy.html">Fantasy</a>
+                        <a href="nba-stats.html">Stats</a>
+                        <a href="nba-standings.html">Standings</a>
+                        <a href="nba-games.html">Games</a>
+                        <a href="nba-teams-players.html">Teams & Players</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Euroleague</a>
+                    <div class="dropdown-content">
+                        <a href="see-more-articles.html?category=euroleague">Articles</a>
+                        <a href="euroleague-fantasy.html">Fantasy</a>
+                        <a href="euroleague-stats.html">Stats</a>
+                        <a href="euroleague-standings.html">Standings</a>
+                        <a href="euroleague-games.html">Games</a>
+                        <a href="euroleague-teams-players.html">Teams & Players</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Minigames</a>
+                    <div class="dropdown-content">
+                        <a href="bracket-challenge.html">Bracket Challenge</a>
+                        <a href="draft/draft-board.html">Draft Board</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Other</a>
+                    <div class="dropdown-content">
+                        <a href="https://www.youtube.com/@the.eurostep" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        <a href="https://www.instagram.com/the.eurostep/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.patreon.com/theeurostep" target="_blank" rel="noopener noreferrer">Patreon</a>
+                        <a href="https://theeurostep.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="header-right">
+                <div class="search-bar-container">
+                    <span class="search-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search" enterkeyhint="search" autocomplete="off">
                 </div>
-            </li>
-
-            <li class="nav-item">
-                <a href="#" class="nav-link">Euroleague</a>
-                <div class="dropdown-content">
-                    <a href="see-more-articles.html?category=euroleague">Articles</a>
-                    <a href="euroleague-fantasy.html">Fantasy</a>
-                    <a href="euroleague-stats.html">Stats</a>
-                    <a href="euroleague-standings.html">Standings</a>
-                    <a href="euroleague-games.html">Games</a>
-                    <a href="euroleague-teams-players.html">Teams & Players</a>
-                </div>
-            </li>
-
-            <li class="nav-item">
-                <a href="#" class="nav-link">Minigames</a>
-                <div class="dropdown-content">
-                    <a href="bracket-challenge.html">Bracket Challenge</a>
-                    <a href="draft/draft-board.html">Draft Board</a>
-                </div>
-            </li>
-
-            <li class="nav-item">
-                <a href="contact.html" class="nav-link">Contact</a>
-            </li>
-
-            <li class="nav-item">
-                <a href="#" class="nav-link">Other</a>
-                <div class="dropdown-content">
-                    <a href="https://www.youtube.com/@the.eurostep" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="https://www.instagram.com/the.eurostep/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="https://www.patreon.com/theeurostep" target="_blank" rel="noopener noreferrer">Patreon</a>
-                    <a href="https://theeurostep.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
-                </div>
-            </li>
-        </ul>
-
-        <div class="header-right">
-            <div class="search-bar-container">
-                <span class="search-icon">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </span>
-                <input type="text" id="search-input" class="search-input" placeholder="Search">
             </div>
         </div>
     </header>
@@ -595,5 +795,6 @@
 
     <!-- Script per la gestione dell'archivio, paginazione, filtri e ricerca -->
     <script src="js/archive.js"></script>
+    <script src="js/menu.js"></script>
 </body>
 </html>
