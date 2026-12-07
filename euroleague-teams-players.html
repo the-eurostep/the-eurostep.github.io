@@ -69,6 +69,42 @@
         footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #4b5563; font-size: 0.85rem; letter-spacing: 1px; z-index: 1; display: flex; justify-content: center; gap: 20px; align-items: center; }
         footer a { color: #6b7280; text-decoration: none; transition: color 0.2s ease; }
         footer a:hover { color: #ffffff; }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 8px; padding: 20px 16px; text-align: center; }
+            .container { margin: 20px auto; padding: 0 12px; gap: 18px; }
+            .page-title { font-size: 1.5rem; }
+            .page-subtitle { font-size: 0.85rem; }
+            .teams-grid { gap: 12px; }
+            .team-card { padding: 14px; gap: 12px; }
+            .team-logo { width: 44px; height: 44px; flex: none; }
+            .team-name { font-size: 0.85rem; min-width: 0; overflow-wrap: break-word; }
+            .roster-header-row { padding: 14px; }
+            .team-info-box h2 { font-size: 1.15rem; overflow-wrap: break-word; }
+            .back-to-teams-btn { min-height: 44px; padding: 10px 14px; }
+            /* Giocatori: 2 per riga */
+            .players-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .player-card { padding: 14px 10px; }
+            .player-img { width: 72px; height: 72px; margin-bottom: 10px; }
+            .player-name { font-size: 0.8rem; overflow-wrap: anywhere; }
+            .player-details { font-size: 0.75rem; }
+            /* Scheda giocatore: sta nello schermo e, se serve, scorre */
+            .modal-overlay { padding: 12px; height: 100vh; height: 100dvh; }
+            .modal-card { padding: 20px; gap: 16px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+            .modal-close { top: 4px; right: 4px; width: 44px; height: 44px; font-size: 1.8rem; }
+            .modal-profile-header { gap: 14px; padding-right: 36px; }
+            .modal-img { width: 72px; height: 72px; flex: none; }
+            .modal-title-box { min-width: 0; }
+            .modal-title-box h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+        }
+        @media (hover: none) {
+            .brand-container:hover, .team-card:hover, .player-card:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
@@ -133,6 +169,7 @@
     <script>
         let globalData = null;
         let teamsMap = {};
+        let lastTeamsScroll = 0;
 
         async function loadData() {
             try {
@@ -171,8 +208,10 @@
             const team = teamsMap[teamCode];
             if (!team) return;
 
+            lastTeamsScroll = window.scrollY;
             document.getElementById('teamsView').style.display = 'none';
             document.getElementById('rosterView').style.display = 'flex';
+            window.scrollTo(0, 0);
             document.getElementById('selectedTeamTitle').textContent = team.name;
             document.getElementById('selectedTeamCoach').textContent = team.headCoach || 'N/A';
 
@@ -204,6 +243,7 @@
         function showTeamsView() {
             document.getElementById('rosterView').style.display = 'none';
             document.getElementById('teamsView').style.display = 'grid';
+            window.scrollTo(0, lastTeamsScroll);
         }
 
         function openPlayerModal(p) {
