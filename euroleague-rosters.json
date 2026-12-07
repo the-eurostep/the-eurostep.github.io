@@ -1056,18 +1056,6 @@
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/83813e2e-120b-48e7-b65c-fd725e572040.png"
       },
       {
-        "code": "008325",
-        "name": "KENAN",
-        "surname": "KAMENJAS",
-        "number": "34",
-        "position": "Center",
-        "height": 207,
-        "weight": 110,
-        "nationality": "Bosnia and Herzegovina",
-        "birthDate": "2000-01-17T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/5b0bd75f-af22-4996-84a9-d0d648f79bf3.png"
-      },
-      {
         "code": "011194",
         "name": "FILIP",
         "surname": "PETRUSEV",
@@ -1152,18 +1140,6 @@
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/2b6e8cc2-c349-437c-9512-d5cd7f2eca04.png"
       },
       {
-        "code": "003527",
-        "name": "AWUDU",
-        "surname": "ABASS",
-        "number": "5",
-        "position": "Forward",
-        "height": 200,
-        "weight": 100,
-        "nationality": "Italy",
-        "birthDate": "1993-01-27T00:00:00",
-        "image": ""
-      },
-      {
         "code": "011286",
         "name": "DWAYNE",
         "surname": "BACON",
@@ -1174,18 +1150,6 @@
         "nationality": "United States of America",
         "birthDate": "1995-08-30T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/7fb63419-56e1-48f8-ab5b-e5a6a3042215.png"
-      },
-      {
-        "code": "005942",
-        "name": "NEMANJA",
-        "surname": "DANGUBIC",
-        "number": "2",
-        "position": "Forward",
-        "height": 204,
-        "weight": 99,
-        "nationality": "Serbia",
-        "birthDate": "1993-04-13T00:00:00",
-        "image": ""
       },
       {
         "code": "012606",
@@ -1576,18 +1540,6 @@
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONy/d6a2fbe4-7f6f-4b84-824f-f41630898d84.png"
       },
       {
-        "code": "012597",
-        "name": "KAMAR",
-        "surname": "BALDWIN",
-        "number": "44",
-        "position": "Guard",
-        "height": 185,
-        "weight": 86,
-        "nationality": "United States of America",
-        "birthDate": "1997-09-15T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONy/5fa39900-dd95-4c21-bc85-03cee538cb61.png"
-      },
-      {
         "code": "009513",
         "name": "JUSTUS",
         "surname": "HOLLATZ",
@@ -1788,7 +1740,7 @@
         "number": "9",
         "position": "Forward",
         "height": 201,
-        "weight": 0,
+        "weight": null,
         "nationality": "United States of America",
         "birthDate": "2001-03-17T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/f5f7d6b8-b550-4be0-84aa-8fb064a9039b.png"
@@ -1804,18 +1756,6 @@
         "nationality": "United States of America",
         "birthDate": "2000-07-14T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/3c7e7302-9d1a-44f2-bbe2-7884e4d5e4ef.png"
-      },
-      {
-        "code": "014220",
-        "name": "CHRIS",
-        "surname": "SILVA",
-        "number": "30",
-        "position": "Center",
-        "height": 206,
-        "weight": 106,
-        "nationality": "Gabon",
-        "birthDate": "1996-09-19T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/feec6c35-12e0-40b5-b67e-4950139c43e6.png"
       },
       {
         "code": "007929",
@@ -2600,7 +2540,7 @@
         "number": "5",
         "position": "Center",
         "height": 208,
-        "weight": 0,
+        "weight": null,
         "nationality": "United States of America",
         "birthDate": "2000-03-06T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/e4a07b77-6908-4790-b710-7187f9a57537.png"
@@ -3170,7 +3110,7 @@
         "number": "45",
         "position": "Forward",
         "height": 203,
-        "weight": 31,
+        "weight": null,
         "nationality": "Brazil",
         "birthDate": "2000-08-28T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/619dbb6e-f8f0-4347-a4ee-eb27a43aa5d2.png"
