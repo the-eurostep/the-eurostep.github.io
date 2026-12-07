@@ -13,6 +13,13 @@ def fetch_json(url):
         print(f"Errore nel recupero di {url}: {e}")
         return None
 
+def valid_measure(value, low, high):
+    """Il feed usa 0 o null per i dati mancanti e a volte contiene valori
+    impossibili (es. 31 kg). Fuori dall'intervallo plausibile -> None (la pagina mostra N/A)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value if low <= value <= high else None
+
 def main():
     print("Sincronizzazione squadre Eurolega 2026...")
     clubs_url = "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/clubs"
@@ -73,11 +80,12 @@ def main():
                         "surname": surname,
                         "number": entry.get('dorsal'),
                         "position": entry.get('positionName'),
-                        "height": person.get('height'),
-                        "weight": person.get('weight'),
+                        "height": valid_measure(person.get('height'), 150, 240),
+                        "weight": valid_measure(person.get('weight'), 50, 180),
                         "nationality": nat_name,
                         "birthDate": person.get('birthDate'),
-                        "image": images.get('headshot') or images.get('action', '')
+                        "image": images.get('headshot') or images.get('action', ''),
+                        "_startDate": entry.get('startDate') or ''
                     })
 
         # Selezione Head Coach: priorità agli attivi, ordinati per data d'inizio più recente
@@ -99,6 +107,30 @@ def main():
         })
 
         all_rosters[club_code] = roster_players
+
+    # Una stessa persona (stesso codice) puo' comparire due volte nello stesso club
+    # o in due club diversi (trasferimenti): teniamo solo la registrazione piu' recente
+    # (startDate piu' alta); a parita' preferiamo quella con la foto.
+    best = {}
+    for club_code, players in all_rosters.items():
+        for pl in players:
+            code = pl.get('code')
+            if not code:
+                continue
+            rank = (pl['_startDate'], bool(pl['image']))
+            if code not in best or rank > best[code][0]:
+                best[code] = (rank, pl)
+
+    for club_code in all_rosters:
+        kept = []
+        for pl in all_rosters[club_code]:
+            code = pl.get('code')
+            if code and best[code][1] is not pl:
+                continue
+            kept.append(pl)
+        for pl in kept:
+            pl.pop('_startDate', None)
+        all_rosters[club_code] = kept
 
     final_output = {
         "teams": teams_list,
