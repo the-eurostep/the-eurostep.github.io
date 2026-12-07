@@ -14,6 +14,27 @@ def fetch_json(url):
         print(f"Errore nel recupero di {url}: {e}")
         return None
 
+US_STATES = {
+    'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado', 'connecticut',
+    'delaware', 'florida', 'georgia', 'hawaii', 'idaho', 'illinois', 'indiana', 'iowa',
+    'kansas', 'kentucky', 'louisiana', 'maine', 'maryland', 'massachusetts', 'michigan',
+    'minnesota', 'mississippi', 'missouri', 'montana', 'nebraska', 'nevada', 'new hampshire',
+    'new jersey', 'new mexico', 'new york', 'north carolina', 'north dakota', 'ohio',
+    'oklahoma', 'oregon', 'pennsylvania', 'rhode island', 'south carolina', 'south dakota',
+    'tennessee', 'texas', 'utah', 'vermont', 'virginia', 'washington', 'west virginia',
+    'wisconsin', 'wyoming', 'district of columbia'
+}
+
+def clean_birth_place(raw):
+    """Corregge due difetti del feed: paese ripetuto ("Berlin, Germany, Germany") e
+    stato USA inserito per nati all'estero ("London, Missouri, England")."""
+    parts = [x.strip() for x in (raw or '').split(',') if x.strip()]
+    if len(parts) >= 2 and parts[-1].lower() == parts[-2].lower():
+        parts.pop()
+    if len(parts) == 3 and parts[-1].lower() not in ('united states', 'usa') and parts[1].lower() in US_STATES:
+        parts.pop(1)
+    return ', '.join(parts) if parts else "N/A"
+
 def main():
     print("Avvio sincronizzazione NBA...")
 
@@ -62,7 +83,10 @@ def main():
 
     teams_list = []
     all_rosters = {}
-    current_year = datetime.now().year
+    now = datetime.now()
+    # Stagione NBA in corso: dopo il draft (da luglio) e' l'anno corrente, prima l'anno precedente.
+    # Cosi' l'esperienza non scatta a gennaio a stagione in corso.
+    season_start_year = now.year if now.month >= 7 else now.year - 1
 
     for team_info in tsn_teams:
         competitor_id = team_info.get('competitorId')
@@ -142,17 +166,19 @@ def main():
                 else:
                     birth_date_str = "N/A"
 
-                birth_place = p.get('birthPlace', '').strip()
-                birth_place_str = birth_place if birth_place else "N/A"
+                birth_place_str = clean_birth_place(p.get('birthPlace', ''))
                 
                 draft_year = p.get('draftYear')
-                if draft_year and isinstance(draft_year, int):
-                    exp_years = current_year - draft_year
-                    experience = f"{exp_years} yr" if exp_years == 1 else f"{exp_years} yrs"
+                if isinstance(draft_year, int) and not isinstance(draft_year, bool) and draft_year > 0:
+                    exp_years = season_start_year - draft_year
                     if exp_years <= 0:
                         experience = "Rookie"
+                    else:
+                        experience = f"{exp_years} yr" if exp_years == 1 else f"{exp_years} yrs"
                 else:
-                    experience = "Rookie"
+                    # Senza anno di draft (undrafted o dato assente) il feed non dice
+                    # quanti anni di NBA ha: non lo spacciamo per "Rookie".
+                    experience = "N/A"
 
                 roster_players.append({
                     "id": player_id,
