@@ -79,7 +79,32 @@
         footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #4b5563; font-size: 0.85rem; letter-spacing: 1px; z-index: 1; display: flex; justify-content: center; gap: 20px; align-items: center; }
         footer a { color: #6b7280; text-decoration: none; transition: color 0.2s ease; }
         footer a:hover { color: #ffffff; }
-        @media (max-width: 768px) { header { padding: 15px 20px; } }
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            .stats-container { margin: 20px auto; padding: 0 12px; gap: 18px; }
+            .stats-page-title { font-size: 1.5rem; }
+            .stats-page-subtitle { font-size: 0.85rem; }
+            .tabs-group { width: 100%; }
+            .tab-btn { flex: 1; min-height: 44px; padding: 10px 8px; font-size: 0.72rem; }
+            .table-wrapper { border-radius: 12px; }
+            table { font-size: 0.8rem; }
+            th { padding: 12px 8px; font-size: 0.68rem; letter-spacing: 0.5px; }
+            th span { margin-left: 3px; }
+            td { padding: 10px 8px; }
+            .back-home-btn { display: inline-flex; align-items: center; min-height: 44px; }
+            footer { flex-direction: column; gap: 8px; padding: 20px 16px; text-align: center; }
+            /* Statistiche: ricerca a tutta larghezza (16px = niente zoom su iPhone), prima colonna stretta */
+            .controls-row { flex-direction: column; align-items: stretch; gap: 12px; }
+            .search-box, .search-box:focus-within { width: 100%; padding: 10px 14px; }
+            .search-box input { font-size: 16px; }
+            .table-wrapper { max-height: 70vh; max-height: 70dvh; }
+            th:first-child, td:first-child { min-width: 120px; max-width: 120px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+        }
+        @media (hover: none) { .brand-container:hover { transform: none; filter: none; } }
     </style>
 </head>
 <body>
