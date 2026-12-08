@@ -33,6 +33,29 @@
         footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #4b5563; font-size: 0.85rem; letter-spacing: 1px; z-index: 1; margin-top: 50px; display: flex; justify-content: center; gap: 20px; align-items: center; }
         footer a { color: #6b7280; text-decoration: none; transition: color 0.2s ease; }
         footer a:hover { color: #ffffff; }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            body { min-height: 100vh; min-height: 100dvh; }
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 4px; padding: 16px; text-align: center; }
+            footer a { display: inline-flex; align-items: center; min-height: 44px; }
+            .rules-container { margin: 20px auto; padding: 22px 18px; gap: 22px; width: calc(100% - 24px); }
+            .rules-title { font-size: 1.5rem; }
+            .rules-heading { font-size: 1rem; overflow-wrap: anywhere; }
+            .rules-text, .rules-list { font-size: 0.9rem; }
+            .rules-list { padding-left: 18px; }
+            .disclaimer-box { padding: 12px 14px; font-size: 0.85rem; }
+            .back-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; text-align: center; }
+            .back-container { margin-top: 0; }
+            footer { margin-top: 24px; }
+        }
+        @media (hover: none) {
+            .brand-container:hover, .action-btn:hover, .back-btn:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
