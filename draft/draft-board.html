@@ -357,6 +357,50 @@
         footer a:hover {
             color: #ffffff;
         }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            body { min-height: 100vh; min-height: 100dvh; }
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 4px; padding: 16px; text-align: center; margin-top: 24px; }
+            footer a { display: inline-flex; align-items: center; min-height: 44px; }
+            .back-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; letter-spacing: 1.5px; }
+            .main-container { margin: 20px auto; padding: 0 12px; gap: 18px; }
+            .mode-selector { width: 100%; gap: 10px; }
+            .mode-btn { flex: 1; min-height: 44px; padding: 10px 8px; font-size: 0.75rem; }
+            .game-card { padding: 16px; border-radius: 14px; }
+            .instructions-box { font-size: 0.85rem; padding: 10px 14px; margin-bottom: 16px; }
+            .hud-top { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; margin-bottom: 18px; }
+            .hud-top > div:first-child { display: flex; align-items: center; gap: 8px; }
+            #year-select { flex: 1; min-width: 0; }
+            .timer { text-align: center; font-size: 1.6rem; }
+            .hud-top > div:last-child > button { flex: 1; }
+            select, input[type="text"] { font-size: 16px; min-height: 44px; }
+            .action-btn, .secondary-btn { min-height: 44px; }
+            .input-group { gap: 8px; margin-bottom: 18px; }
+            .input-group input { min-width: 0; }
+            .draft-table-wrapper { max-height: 60vh; max-height: 60dvh; }
+            /* Riga: numero a sinistra; squadra e giocatore su due righe a destra */
+            .draft-table tr { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "pick team" "pick player"; column-gap: 8px; row-gap: 2px; align-items: center; padding: 10px 8px; }
+            .draft-table td { padding: 0; }
+            .draft-table td[colspan] { grid-column: 1 / -1; grid-row: auto; }
+            .col-pick { grid-area: pick; width: auto; font-size: 0.85rem; }
+            .col-team { grid-area: team; width: auto; font-size: 0.8rem; overflow-wrap: break-word; }
+            .col-player { grid-area: player; width: auto; font-size: 0.95rem; overflow-wrap: break-word; }
+            .clue-display { font-size: 1.05rem; padding: 16px; margin-bottom: 18px; }
+            .mysterio-hud { font-size: 0.9rem; margin-bottom: 18px; }
+            .game-over-screen { padding: 16px; }
+            .game-over-screen h2 { font-size: 1.5rem; }
+            .game-over-screen p { font-size: 1rem; }
+            .btn-flex { flex-wrap: wrap; }
+            .game-over-screen .back-link { display: inline-flex; align-items: center; min-height: 44px; }
+        }
+        @media (hover: none) {
+            .brand-container:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
