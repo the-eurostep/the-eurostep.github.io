@@ -252,7 +252,7 @@
                 tbody.innerHTML = '<tr><td colspan="23" class="loading-text">No player statistics available.</td></tr>';
                 return;
             }
-            tbody.innerHTML = "";
+            let html = "";
             data.forEach(p => {
                 const row = `<tr>
                     <td><strong>${p.Player || 'Unknown'}</strong></td>
@@ -279,8 +279,9 @@
                     <td>${typeof p.TO === 'number' ? p.TO.toFixed(1) : (p.TO || 0)}</td>
                     <td>${typeof p.PLUS_MINUS === 'number' ? (p.PLUS_MINUS > 0 ? '+' + p.PLUS_MINUS.toFixed(1) : p.PLUS_MINUS.toFixed(1)) : (p.PLUS_MINUS || '0.0')}</td>
                 </tr>`;
-                tbody.innerHTML += row;
+                html += row;
             });
+            tbody.innerHTML = html;
         }
 
         function renderTeams(data) {
@@ -289,7 +290,7 @@
                 tbody.innerHTML = '<tr><td colspan="20" class="loading-text">No team statistics available.</td></tr>';
                 return;
             }
-            tbody.innerHTML = "";
+            let html = "";
             data.forEach(t => {
                 const row = `<tr>
                     <td><strong>${t.Team || 'Unknown'}</strong></td>
@@ -313,8 +314,9 @@
                     <td>${typeof t.PF === 'number' ? t.PF.toFixed(1) : (t.PF || 0)}</td>
                     <td>${typeof t.TO === 'number' ? t.TO.toFixed(1) : (t.TO || 0)}</td>
                 </tr>`;
-                tbody.innerHTML += row;
+                html += row;
             });
+            tbody.innerHTML = html;
         }
 
         function switchTab(tab) {
