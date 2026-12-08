@@ -217,7 +217,7 @@
                 tbody.innerHTML = '<tr><td colspan="6" class="loading-text">No standings data available.</td></tr>';
                 return;
             }
-            tbody.innerHTML = "";
+            let html = "";
             teams.forEach((t, index) => {
                 let rowClass = "";
                 if (index === 5) rowClass = "playoff-cutoff"; // Tratteggiata tra 6° e 7°
@@ -231,8 +231,9 @@
                     <td>${t.WinPct !== undefined ? t.WinPct : '.000'}</td>
                     <td>${t.GB !== undefined ? t.GB : '—'}</td>
                 </tr>`;
-                tbody.innerHTML += row;
+                html += row;
             });
+            tbody.innerHTML = html;
         }
 
         function switchTab(tab) {
