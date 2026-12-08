@@ -183,6 +183,27 @@
             z-index: 1;
             margin-top: 50px;
         }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            body { min-height: 100vh; min-height: 100dvh; }
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 4px; padding: 16px; text-align: center; margin-top: 24px; }
+            footer a { display: inline-flex; align-items: center; min-height: 44px; }
+            .policy-container { margin: 20px auto; padding: 22px 18px; width: calc(100% - 24px); }
+            .policy-title { font-size: 1.5rem; overflow-wrap: anywhere; }
+            .policy-subtitle { margin-bottom: 22px; padding-bottom: 12px; }
+            .policy-section h3 { font-size: 1rem; overflow-wrap: anywhere; }
+            .policy-section p, .policy-section li { font-size: 0.9rem; overflow-wrap: break-word; }
+            .policy-section ul { padding-left: 18px; }
+            .back-home-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 20px; padding: 10px 16px; text-align: center; }
+        }
+        @media (hover: none) {
+            .brand-container:hover, .section-card:hover, .submit-btn:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
