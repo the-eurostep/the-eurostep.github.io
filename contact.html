@@ -222,6 +222,28 @@
         footer a:hover {
             color: #ffffff;
         }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            body { min-height: 100vh; min-height: 100dvh; }
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            footer { flex-direction: column; gap: 4px; padding: 16px; text-align: center; margin-top: 24px; }
+            footer a { display: inline-flex; align-items: center; min-height: 44px; }
+            .contact-container { margin: 20px auto; padding: 22px 18px; width: calc(100% - 24px); }
+            .contact-title { font-size: 1.4rem; overflow-wrap: anywhere; }
+            .contact-subtitle { font-size: 0.9rem; margin-bottom: 22px; padding-bottom: 16px; }
+            .contact-form { gap: 16px; }
+            .form-group label { font-size: 0.75rem; }
+            .form-input, .form-textarea { font-size: 16px; padding: 12px 14px; min-height: 44px; width: 100%; }
+            .form-textarea { min-height: 140px; }
+            .submit-btn { min-height: 48px; width: 100%; }
+        }
+        @media (hover: none) {
+            .brand-container:hover, .section-card:hover, .submit-btn:hover { transform: none; filter: none; }
+        }
     </style>
 </head>
 <body>
