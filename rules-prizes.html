@@ -116,6 +116,24 @@
         <a href="privacy.html">Privacy Policy</a>
     </footer>
     <script>
+        /* "Back" torna al bracket da cui si arriva (NBA, Euroleague o NCAA).
+           Se la provenienza non e' nota, resta il bracket NBA come prima. */
+        (function () {
+            try {
+                var ref = document.referrer || '';
+                if (ref.indexOf(location.origin) !== 0) return;
+                var file = ref.split('#')[0].split('?')[0];
+                file = file.substring(file.lastIndexOf('/') + 1);
+                var names = { 'euroleague-bracket.html': 'Euroleague Playoffs', 'ncaa-bracket.html': 'NCAA Tournament' };
+                if (!names[file]) return;
+                document.querySelectorAll('a[href="nba-bracket.html"]').forEach(function (a) {
+                    a.setAttribute('href', file);
+                    if (a.classList.contains('back-btn')) a.innerHTML = '&larr; Back to ' + names[file];
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <script>
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
