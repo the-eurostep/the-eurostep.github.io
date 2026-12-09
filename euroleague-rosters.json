@@ -3056,6 +3056,18 @@
     ],
     "PRS": [
       {
+        "code": "006590",
+        "name": "RODRIGUE",
+        "surname": "BEAUBOIS",
+        "number": "22",
+        "position": "Guard",
+        "height": 188,
+        "weight": 84,
+        "nationality": "France",
+        "birthDate": "1988-02-24T00:00:00",
+        "image": ""
+      },
+      {
         "code": "006591",
         "name": "FRANK",
         "surname": "NTILIKINA",
