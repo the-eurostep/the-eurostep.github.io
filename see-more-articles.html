@@ -439,6 +439,13 @@
             display: contents;
         }
 
+        /* Schermi da computer stretti: sei voci nel menu */
+        @media (min-width: 1025px) and (max-width: 1180px) {
+            header { padding: 18px 24px; }
+            .nav-menu { gap: 16px; }
+            .nav-link { font-size: 0.78rem; letter-spacing: 0.6px; }
+        }
+
         @media (max-width: 1024px) {
             /* Intestazione compatta su una riga */
             header {
@@ -662,6 +669,13 @@
                         <a href="euroleague-standings.html">Standings</a>
                         <a href="euroleague-games.html">Games</a>
                         <a href="euroleague-teams-players.html">Teams & Players</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Prospects</a>
+                    <div class="dropdown-content">
+                        <a href="top-european-prospects.html">Top European Prospects</a>
                     </div>
                 </li>
 
