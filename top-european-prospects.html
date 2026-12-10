@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top European Prospects | The Eurostep</title>
+    <link rel="icon" type="image/png" href="the eurostep rounded.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #030508; color: #f3f4f6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+        #webgl-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 18px 45px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(3, 5, 8, 0.92); backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000; }
+        .brand-container { display: flex; align-items: center; gap: 12px; text-decoration: none; transition: transform 0.3s ease, filter 0.3s ease; }
+        .brand-container:hover { transform: scale(1.02); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)); }
+        .brand-logo { height: 52px; width: auto; object-fit: contain; }
+        .brand-title-text { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 1.5px; background: linear-gradient(135deg, #ffffff 30%, #9ca3af 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
+        .nav-menu { display: flex; align-items: center; gap: 35px; list-style: none; }
+        .nav-link { color: #d1d5db; text-decoration: none; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 0; transition: color 0.3s ease; display: block; }
+        .nav-link:hover { color: #ffffff; }
+
+        .stats-container { max-width: 1350px; margin: 40px auto; padding: 0 20px; z-index: 1; width: 100%; display: flex; flex-direction: column; gap: 25px; }
+        .stats-header-section { text-align: center; }
+        .stats-page-title { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; color: #ffffff; margin-bottom: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .stats-page-subtitle { color: #9ca3af; font-size: 0.95rem; }
+
+        .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+        .tabs-group { display: flex; gap: 10px; }
+        .tab-btn { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; padding: 10px 20px; background: rgba(11, 15, 25, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #9ca3af; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; }
+        .tab-btn.active, .tab-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #ffffff; box-shadow: 0 0 15px rgba(255, 255, 255, 0.05); }
+
+        .search-box { background: rgba(11, 15, 25, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 8px 15px; display: flex; align-items: center; gap: 10px; width: 280px; backdrop-filter: blur(12px); transition: all 0.3s ease; }
+        .search-box:focus-within { width: 340px; border-color: rgba(96, 165, 250, 0.6); box-shadow: 0 0 15px rgba(96, 165, 250, 0.25); background: rgba(15, 22, 36, 0.9); }
+        .search-box input { background: transparent; border: none; outline: none; color: #f3f4f6; font-size: 0.9rem; width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .search-box input::placeholder { color: #6b7280; }
+
+        .table-wrapper { background: rgba(11, 15, 25, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow-x: auto; overflow-y: auto; max-height: 650px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); position: relative; }
+        .table-wrapper::-webkit-scrollbar { height: 14px; width: 10px; }
+        .table-wrapper::-webkit-scrollbar-track { background: rgba(15, 22, 36, 0.95); border-radius: 0 0 16px 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .table-wrapper::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.4); border-radius: 7px; border: 3px solid rgba(15, 22, 36, 0.95); transition: background 0.3s ease; }
+        .table-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(96, 165, 250, 0.8); }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-size: 0.85rem; }
+        
+        th { font-family: 'Orbitron', sans-serif; background: rgba(15, 22, 36, 0.95); position: sticky; top: 0; z-index: 10; color: #9ca3af; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; padding: 14px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; user-select: none; transition: color 0.2s ease; }
+        th:hover { color: #ffffff; }
+        th span { margin-left: 5px; font-size: 0.65rem; color: #60a5fa; }
+
+        td { padding: 12px; color: #d1d5db; border-bottom: 1px solid rgba(255, 255, 255, 0.04); background: rgba(11, 15, 25, 0.8); }
+        tbody tr { transition: background 0.2s ease; }
+        tbody tr:hover td { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+
+        th:first-child, td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            background: #0b0f19 !important;
+            border-right: 2px solid rgba(255, 255, 255, 0.12);
+            min-width: 210px;
+            max-width: 210px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        th:first-child { 
+            z-index: 15; 
+            background: #0f1624 !important;
+        }
+
+        .table-section { display: none; }
+        .table-section.active { display: block; }
+        .loading-text { text-align: center; padding: 40px; color: #9ca3af; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+
+        .back-home-container { display: flex; justify-content: center; margin-top: 10px; }
+        .back-home-btn { display: inline-block; padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #ffffff; text-decoration: none; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 1px; transition: all 0.3s ease; }
+        .back-home-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
+
+        footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #4b5563; font-size: 0.85rem; letter-spacing: 1px; z-index: 1; display: flex; justify-content: center; gap: 20px; align-items: center; }
+        footer a { color: #6b7280; text-decoration: none; transition: color 0.2s ease; }
+        footer a:hover { color: #ffffff; }
+        /* ===== Top European Prospects ===== */
+        .info-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 390px); gap: 18px; align-items: stretch; }
+        .info-card { background: rgba(11, 15, 25, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 14px 18px; backdrop-filter: blur(12px); }
+        .info-label { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; color: #60a5fa; text-transform: uppercase; margin-bottom: 6px; }
+        .info-text { color: #d1d5db; font-size: 0.9rem; line-height: 1.55; }
+        .info-text strong { color: #ffffff; font-weight: 600; }
+        .criteria-card .info-text { font-size: 0.8rem; color: #9ca3af; }
+        .legend-btn { margin-top: 12px; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 9px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #ffffff; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+        .legend-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
+        .legend-btn .chev { color: #60a5fa; transition: transform 0.25s ease; display: inline-block; }
+        .legend-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .legend-panel { background: rgba(11, 15, 25, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); padding: 6px 0 4px; }
+        .legend-panel[hidden] { display: none; }
+        .legend-panel table { white-space: normal; }
+        .legend-panel th, .legend-panel td { position: static; cursor: default; }
+        .legend-panel th:first-child, .legend-panel td:first-child { position: static; min-width: 150px; max-width: 200px; white-space: normal; overflow: visible; background: transparent !important; border-right: none; }
+        .legend-panel th { background: transparent; }
+        .legend-panel th:hover { color: #9ca3af; }
+        .legend-panel tbody tr:hover td { background: transparent; color: #d1d5db; }
+        .legend-panel td:first-child { color: #ffffff; font-weight: 600; }
+        .legend-panel tr.legend-total td { border-top: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff; }
+        .legend-panel tr.legend-total td:first-child { color: #60a5fa; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+        .legend-note { padding: 14px 18px 16px; color: #9ca3af; font-size: 0.85rem; line-height: 1.6; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .legend-note strong { color: #ffffff; font-weight: 600; }
+
+        .tabs-group { flex-wrap: wrap; }
+        tbody tr[data-i] { cursor: pointer; }
+        tbody tr[data-i]:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }
+        td.overall-cell { color: #60a5fa; font-size: 0.95rem; }
+        tbody tr:hover td.overall-cell { color: #93c5fd; }
+        .empty-msg { padding: 40px 20px; text-align: center; color: #9ca3af; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; font-size: 0.85rem; }
+
+        .modal-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(3, 5, 8, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { display: flex; }
+        .modal-card { width: 100%; max-width: 560px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; background: rgba(11, 15, 25, 0.98); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7); padding: 22px 24px 26px; }
+        .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+        .modal-kicker { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 1.5px; color: #60a5fa; text-transform: uppercase; margin-bottom: 4px; }
+        .modal-name { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; color: #ffffff; letter-spacing: 1px; line-height: 1.25; overflow-wrap: anywhere; }
+        .modal-close { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; color: #ffffff; cursor: pointer; transition: all 0.2s ease; }
+        .modal-close:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+        .overall-block { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px 0 8px; }
+        .overall-ring { --p: 0; width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#60a5fa calc(var(--p) * 1%), rgba(255, 255, 255, 0.08) 0); position: relative; }
+        .overall-ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #0b0f19; }
+        .overall-ring span { position: relative; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2.2rem; color: #ffffff; }
+        .overall-label { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 2px; color: #9ca3af; }
+        .rating-group { margin-top: 16px; }
+        .rating-group-title { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 1.5px; color: #9ca3af; text-transform: uppercase; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .bar-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 34px; gap: 10px; align-items: center; padding: 4px 0; }
+        .bar-label { color: #d1d5db; font-size: 0.82rem; }
+        .bar-track { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        .bar-fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width 0.55s cubic-bezier(.2, .8, .2, 1); }
+        .bar-val { text-align: right; color: #ffffff; font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700; }
+        .bar-val.na { color: #6b7280; }
+        body.modal-open { overflow: hidden; }
+        @media (prefers-reduced-motion: reduce) { .bar-fill, .legend-btn .chev { transition: none; } }
+
+        /* ===== Telefono ===== */
+        @media (max-width: 768px) {
+            header { padding: 6px 16px; }
+            .brand-logo { height: 40px; }
+            .brand-title-text { font-size: 1rem; white-space: nowrap; }
+            .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.85rem; }
+            .stats-container { margin: 20px auto; padding: 0 12px; gap: 18px; }
+            .stats-page-title { font-size: 1.5rem; }
+            .stats-page-subtitle { font-size: 0.85rem; }
+            .tabs-group { width: 100%; }
+            .tab-btn { flex: 1; min-height: 44px; padding: 10px 8px; font-size: 0.72rem; }
+            .table-wrapper { border-radius: 12px; }
+            table { font-size: 0.8rem; }
+            th { padding: 12px 8px; font-size: 0.68rem; letter-spacing: 0.5px; }
+            th span { margin-left: 3px; }
+            td { padding: 10px 8px; }
+            .back-home-btn { display: inline-flex; align-items: center; min-height: 44px; }
+            footer { flex-direction: column; gap: 8px; padding: 20px 16px; text-align: center; }
+            /* Statistiche: ricerca a tutta larghezza (16px = niente zoom su iPhone), prima colonna stretta */
+            .controls-row { flex-direction: column; align-items: stretch; gap: 12px; }
+            .search-box, .search-box:focus-within { width: 100%; padding: 10px 14px; }
+            .search-box input { font-size: 16px; }
+            .table-wrapper { max-height: 70vh; max-height: 70dvh; }
+            th:first-child, td:first-child { min-width: 120px; max-width: 120px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+        }
+        @media (hover: none) { .brand-container:hover { transform: none; filter: none; } }
+
+        @media (max-width: 768px) {
+            .info-row { grid-template-columns: 1fr; gap: 12px; }
+            .info-card { padding: 12px 14px; }
+            .tab-btn { flex: 1 1 28%; font-size: 0.68rem; padding: 10px 6px; }
+            .legend-btn { min-height: 44px; }
+            .legend-panel th:first-child, .legend-panel td:first-child { min-width: 110px; max-width: 130px; }
+            .legend-note { padding: 12px 14px 14px; }
+            .modal-overlay { padding: 0; align-items: flex-end; }
+            .modal-card { max-width: none; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); }
+            .modal-name { font-size: 1.15rem; }
+            .modal-close { width: 44px; height: 44px; }
+            .bar-row { grid-template-columns: 112px minmax(0, 1fr) 30px; gap: 8px; }
+            .bar-label { font-size: 0.76rem; line-height: 1.25; }
+        }
+    </style>
+</head>
+<body>
+    <div id="webgl-container"></div>
+    <header>
+        <a href="index.html" class="brand-container" title="The Eurostep Home">
+            <img src="the eurostep rounded.png" alt="The Eurostep Logo" class="brand-logo">
+            <span class="brand-title-text">The Eurostep</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Back</a></li>
+        </ul>
+    </header>
+
+    <main class="stats-container">
+        <div class="stats-header-section">
+            <h1 class="stats-page-title">Top European Prospects</h1>
+            <p class="stats-page-subtitle">The best European prospects, ranked by age group.</p>
+        </div>
+
+        <div class="info-row">
+            <div class="info-card credits-card">
+                <div class="info-label">Credits</div>
+                <p class="info-text">Player evaluations and rating system by <strong>Guido Roggero</strong> and <strong>Luca Monacchi</strong>.</p>
+                <button type="button" class="legend-btn" id="legendBtn" aria-expanded="false" aria-controls="legendPanel">
+                    <span>Rating legend</span><span class="chev" aria-hidden="true">&#9662;</span>
+                </button>
+            </div>
+            <div class="info-card criteria-card">
+                <div class="info-label">Ranking criteria</div>
+                <p class="info-text">Players are ranked by Overall, a personal evaluation based on an algorithm created by Federico Genta Meinardi, Guido Roggero and Luca Monacchi.</p>
+            </div>
+        </div>
+
+        <div class="legend-panel" id="legendPanel" hidden>
+            <table>
+                <thead>
+                    <tr><th>Area</th><th>What it measures</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Jumpshot</td><td>3-point shot, 3-point range, mid-range shot, shot form</td></tr>
+                    <tr><td>Finishing</td><td>Ability to finish through traffic, avoid the defenders, absorb contacts</td></tr>
+                    <tr><td>Ball-handling</td><td>Ability to have the ball on a string, manipulate the defense, create separation</td></tr>
+                    <tr><td>Passing</td><td>Quality of passes, ability to hit the teammates in their shooting pockets</td></tr>
+                    <tr><td>Athleticism</td><td>Vertical jump, explosiveness, quickness, agility, hang time, jump timing</td></tr>
+                    <tr><td>Physicality</td><td>Strength, physical frame, bump power</td></tr>
+                    <tr><td>Off-ball game</td><td>Spacing, cuts, gravity, ability to come off screens</td></tr>
+                    <tr><td>Post-up game</td><td>Post-up bag, ability to create separation, effectiveness, footwork</td></tr>
+                    <tr><td>Basketball IQ</td><td>Shot selection, reads, decision making, ability to keep or capitalize the advantage</td></tr>
+                    <tr><td>Perimeter defense</td><td>Lateral quickness, steal timing, hands activity, ability to stay in front of the opponent</td></tr>
+                    <tr><td>Interior defense</td><td>Rim protection, rim deterrence, help timing, ability to not commit fouls</td></tr>
+                    <tr><td>Intangibles</td><td>Mentality, leadership, hustle, effort, competitiveness</td></tr>
+                    <tr><td>Team impact</td><td>Ability to play with and for the teammates, ability to make the team improve</td></tr>
+                    <tr><td>Ceiling</td><td>Real chances of improvement based on all the characteristics mentioned before</td></tr>
+                    <tr class="legend-total"><td>OVERALL</td><td>The weighted average of all of the areas above</td></tr>
+                </tbody>
+            </table>
+            <p class="legend-note">Each area is rated from 1 to 10. The <strong>Overall</strong> is the weighted average of the player's macro-characteristics, using subjective weights. Every characteristic is rated individually by <strong>Federico Genta Meinardi</strong> and the collaborators mentioned above, <strong>Guido Roggero</strong> and <strong>Luca Monacchi</strong>.</p>
+        </div>
+
+        <div class="controls-row">
+            <div class="tabs-group" id="tabsGroup" role="tablist"></div>
+            <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Search player, team, country..." oninput="filterTable()">
+            </div>
+        </div>
+
+        <div id="sections"></div>
+
+        <div class="back-home-container">
+            <a href="index.html" class="back-home-btn">&larr; Back to Home</a>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+            <div class="modal-top">
+                <div>
+                    <div class="modal-kicker">Player evaluation</div>
+                    <h2 class="modal-name" id="modalName"></h2>
+                </div>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+                </button>
+            </div>
+            <div class="overall-block">
+                <div class="overall-ring" id="overallRing"><span id="overallNum">–</span></div>
+                <div class="overall-label">OVERALL</div>
+            </div>
+            <div id="ratingGroups"></div>
+        </div>
+    </div>
+
+    <footer>
+        <span>&copy; 2026 The Eurostep | Basketball Analysis. All rights reserved.</span>
+        <a href="privacy.html">Privacy Policy</a>
+    </footer>
+
+    <script>
+        const AGES = [
+            { key: '20', label: '20 Year Olds',    file: 'prospects/age-20.csv' },
+            { key: '19', label: '19 Year Olds',    file: 'prospects/age-19.csv' },
+            { key: '18', label: '18 Year Olds',    file: 'prospects/age-18.csv' },
+            { key: '17', label: '17 Year Olds',    file: 'prospects/age-17.csv' },
+            { key: '16', label: '16 or Younger',   file: 'prospects/age-16.csv' }
+        ];
+        // Le 14 aree valutate (chiave = nome colonna senza spazi/trattini, in minuscolo)
+        const AREA_LABELS = {
+            jumpshot: 'Jumpshot', finishing: 'Finishing', ballhandling: 'Ball-handling', passing: 'Passing',
+            offballgame: 'Off-ball game', postupgame: 'Post-up game', perimeterdefense: 'Perimeter defense',
+            interiordefense: 'Interior defense', athleticism: 'Athleticism', physicality: 'Physicality',
+            basketballiq: 'Basketball IQ', intangibles: 'Intangibles', teamimpact: 'Team impact', ceiling: 'Ceiling'
+        };
+        const GROUPS = [
+            ['Offense', ['jumpshot', 'finishing', 'ballhandling', 'passing', 'offballgame', 'postupgame']],
+            ['Defense', ['perimeterdefense', 'interiordefense']],
+            ['Physical', ['athleticism', 'physicality']],
+            ['Mind & Impact', ['basketballiq', 'intangibles', 'teamimpact']],
+            ['Potential', ['ceiling']]
+        ];
+        const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        const state = {};          // per fascia: { cols, rows, order, sortDirs }
+        let activeKey = AGES[0].key;
+        let lastFocus = null;
+
+        // ---------- CSV ----------
+        function parseCSV(text) {
+            text = text.replace(/^﻿/, '');
+            const firstLine = text.split(/\r?\n/, 1)[0] || '';
+            const delim = [';', ',', '\t'].map(d => [d, firstLine.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+            const rows = []; let row = [], cur = '', q = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (q) {
+                    if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+                    else cur += c;
+                } else if (c === '"') q = true;
+                else if (c === delim) { row.push(cur); cur = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cur); cur = ''; rows.push(row); row = [];
+                } else cur += c;
+            }
+            if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+            return rows.filter(r => r.some(v => v.trim() !== ''));
+        }
+
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        function parseDate(s) {
+            s = String(s || '').trim(); let m;
+            if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return Date.UTC(+m[1], m[2] - 1, +m[3]);
+            if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/))) return Date.UTC(+m[3], m[2] - 1, +m[1]);   // gg/mm/aaaa
+            const t = Date.parse(s + ' UTC'); return isNaN(t) ? null : t;
+        }
+        function fmtDate(t) { const d = new Date(t); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+        const numOf = s => { const m = String(s).trim().match(/^(-?\d+(?:[.,]\d+)?)\s*(?:cm|kg)?$/i); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+
+        function buildDataset(text) {
+            const table = parseCSV(text);
+            if (table.length < 1) return null;
+            const head = table[0].map(h => h.trim());
+            const keys = head.map(norm);
+            const iPlayer = Math.max(0, keys.findIndex(k => k === 'player' || k === 'name'));
+            const iOverall = keys.indexOf('overall');
+            const ratingIdx = {};
+            keys.forEach((k, i) => { if (AREA_LABELS[k]) ratingIdx[k] = i; });
+            const dataCols = [];            // colonne mostrate (giocatore per prima)
+            dataCols.push(iPlayer);
+            head.forEach((h, i) => { if (i !== iPlayer && i !== iOverall && !AREA_LABELS[keys[i]] && h !== '') dataCols.push(i); });
+            const cols = dataCols.map(i => {
+                const k = keys[i];
+                return { name: head[i], idx: i, kind: ['dateofbirth', 'birthdate', 'dob', 'born'].includes(k) ? 'dob' : k === 'height' ? 'height' : k === 'weight' ? 'weight' : 'text' };
+            });
+            cols.push({ name: iOverall >= 0 ? head[iOverall] : 'Overall', idx: iOverall, kind: 'overall' });
+            const rows = [];
+            table.slice(1).forEach(r => {
+                const name = (r[iPlayer] || '').trim();
+                if (!name) return;
+                const cells = cols.map(c => {
+                    const raw = c.idx >= 0 ? (r[c.idx] || '').trim() : '';
+                    let text = raw, v = raw;
+                    if (c.kind === 'dob') { const t = parseDate(raw); if (t !== null) { text = fmtDate(t); v = t; } }
+                    else if (c.kind === 'height' || c.kind === 'weight') { const n = numOf(raw); if (n !== null) { text = raw.match(/[a-z]/i) ? raw : raw + (c.kind === 'height' ? ' cm' : ' kg'); v = n; } }
+                    else if (c.kind === 'overall') { const n = numOf(raw); if (n !== null) { text = String(Math.round(n)); v = n; } else { text = raw ? raw : '–'; v = null; } }
+                    return { text: text || (c.kind === 'overall' ? '–' : ''), v: c.kind === 'overall' ? (numOf(raw)) : (v === '' ? null : v) };
+                });
+                const ratings = {};
+                Object.keys(ratingIdx).forEach(k => { const n = numOf(r[ratingIdx[k]] || ''); ratings[k] = n; });
+                rows.push({ name, cells, ratings, overall: cells[cells.length - 1].v });
+            });
+            // ordine di partenza: Overall decrescente (a parità, ordine del file)
+            rows.forEach((r, i) => r.pos = i);
+            const order = rows.slice().sort((a, b) => (b.overall ?? -1) - (a.overall ?? -1) || a.pos - b.pos);
+            return { cols, rows: order, order, sortDirs: {} };
+        }
+
+        // ---------- Tabelle ----------
+        function renderTable(key) {
+            const ds = state[key], sec = document.getElementById('section-' + key);
+            if (!ds) return;
+            if (!ds.rows.length) { sec.querySelector('.table-wrapper').innerHTML = '<div class="empty-msg">No prospects published yet.</div>'; return; }
+            let html = '<table id="table-' + key + '"><thead><tr>';
+            ds.cols.forEach((c, i) => { html += '<th data-col="' + i + '">' + esc(c.name) + ' <span>↕</span></th>'; });
+            html += '</tr></thead><tbody>';
+            ds.view.forEach(r => {
+                html += '<tr data-i="' + r.pos + '" tabindex="0">';
+                r.cells.forEach((c, i) => {
+                    const col = ds.cols[i];
+                    if (i === 0) html += '<td><strong>' + esc(r.name) + '</strong></td>';
+                    else if (col.kind === 'overall') html += '<td class="overall-cell"><strong>' + esc(c.text) + '</strong></td>';
+                    else html += '<td>' + esc(c.text) + '</td>';
+                });
+                html += '</tr>';
+            });
+            sec.querySelector('.table-wrapper').innerHTML = html + '</tbody></table>';
+            filterTable();
+        }
+
+        function sortTable(key, colIndex) {
+            const ds = state[key]; if (!ds || !ds.rows.length) return;
+            let dir = ds.sortDirs[colIndex] || 'none';
+            dir = dir === 'none' ? 'desc' : dir === 'desc' ? 'asc' : 'none';
+            ds.sortDirs = {}; ds.sortDirs[colIndex] = dir;
+            if (dir === 'none') { ds.view = ds.order.slice(); renderTable(key); return; }
+            const val = r => { const c = r.cells[colIndex]; return c.v === null || c.v === '' ? null : c.v; };
+            ds.view = ds.order.slice().sort((a, b) => {
+                const A = val(a), B = val(b);
+                if (A === null && B === null) return 0;
+                if (A === null) return 1; if (B === null) return -1;
+                let r;
+                if (typeof A === 'number' && typeof B === 'number') r = A - B;
+                else r = String(A).localeCompare(String(B));
+                return dir === 'desc' ? -r : r;
+            });
+            renderTable(key);
+        }
+
+        function filterTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const activeSection = document.querySelector('.table-section.active');
+            if (!activeSection) return;
+            activeSection.querySelectorAll('tbody tr').forEach(row => {
+                let match = false;
+                row.querySelectorAll('td').forEach(cell => { if (cell.textContent.toLowerCase().includes(query)) match = true; });
+                row.style.display = match ? '' : 'none';
+            });
+        }
+
+        function switchTab(key) {
+            activeKey = key;
+            AGES.forEach(a => {
+                document.getElementById('section-' + a.key).classList.toggle('active', a.key === key);
+                const b = document.getElementById('btn-' + a.key);
+                b.classList.toggle('active', a.key === key);
+                b.setAttribute('aria-selected', a.key === key ? 'true' : 'false');
+            });
+            document.getElementById('searchInput').value = '';
+            filterTable();
+        }
+
+        // ---------- Scheda giocatore ----------
+        const overlay = document.getElementById('modalOverlay');
+        function openPlayer(key, pos, trigger) {
+            const ds = state[key]; const p = ds.rows.find(r => r.pos === pos); if (!p) return;
+            lastFocus = trigger || null;
+            document.getElementById('modalName').textContent = p.name;
+            const ov = p.overall;
+            document.getElementById('overallNum').textContent = ov === null ? '–' : Math.round(ov);
+            const ring = document.getElementById('overallRing'); ring.style.setProperty('--p', '0');
+            let html = '';
+            GROUPS.forEach(g => {
+                html += '<div class="rating-group"><div class="rating-group-title">' + g[0] + '</div>';
+                g[1].forEach(k => {
+                    const v = p.ratings[k];
+                    html += '<div class="bar-row"><div class="bar-label">' + AREA_LABELS[k] + '</div><div class="bar-track"><div class="bar-fill" data-w="' + (v === null || v === undefined ? 0 : Math.max(0, Math.min(10, v)) * 10) + '"></div></div>' +
+                        '<div class="bar-val' + (v === null || v === undefined ? ' na' : '') + '">' + (v === null || v === undefined ? '–' : v) + '</div></div>';
+                });
+                html += '</div>';
+            });
+            document.getElementById('ratingGroups').innerHTML = html;
+            overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+            overlay.querySelector('.modal-card').scrollTop = 0;
+            document.getElementById('modalClose').focus({ preventScroll: true });
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                ring.style.setProperty('--p', ov === null ? 0 : Math.max(0, Math.min(100, ov)));
+                overlay.querySelectorAll('.bar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+            }));
+        }
+        function closePlayer() {
+            overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open');
+            if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+        }
+        document.getElementById('modalClose').addEventListener('click', closePlayer);
+        overlay.addEventListener('click', e => { if (e.target === overlay) closePlayer(); });
+        document.addEventListener('keydown', e => {
+            if (!overlay.classList.contains('open')) return;
+            if (e.key === 'Escape') closePlayer();
+            if (e.key === 'Tab') { e.preventDefault(); document.getElementById('modalClose').focus(); }
+        });
+
+        // ---------- Legenda a tendina ----------
+        const legendBtn = document.getElementById('legendBtn'), legendPanel = document.getElementById('legendPanel');
+        legendBtn.addEventListener('click', () => {
+            const open = legendPanel.hasAttribute('hidden');
+            if (open) legendPanel.removeAttribute('hidden'); else legendPanel.setAttribute('hidden', '');
+            legendBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        // ---------- Avvio ----------
+        (function init() {
+            const tabs = document.getElementById('tabsGroup'), secs = document.getElementById('sections');
+            AGES.forEach((a, i) => {
+                const b = document.createElement('button');
+                b.className = 'tab-btn' + (i === 0 ? ' active' : ''); b.id = 'btn-' + a.key; b.type = 'button';
+                b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.textContent = a.label;
+                b.addEventListener('click', () => switchTab(a.key)); tabs.appendChild(b);
+                const s = document.createElement('div');
+                s.className = 'table-section' + (i === 0 ? ' active' : ''); s.id = 'section-' + a.key;
+                s.innerHTML = '<div class="table-wrapper"><div class="empty-msg">Loading prospects...</div></div>';
+                s.addEventListener('click', e => {
+                    const th = e.target.closest('th[data-col]'); if (th) { sortTable(a.key, +th.dataset.col); return; }
+                    const tr = e.target.closest('tbody tr[data-i]'); if (tr) openPlayer(a.key, +tr.dataset.i, tr);
+                });
+                s.addEventListener('keydown', e => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    const tr = e.target.closest('tbody tr[data-i]'); if (tr) { e.preventDefault(); openPlayer(a.key, +tr.dataset.i, tr); }
+                });
+                secs.appendChild(s);
+                fetch(a.file + '?v=' + new Date().getTime())
+                    .then(r => { if (!r.ok) throw new Error('missing'); return r.text(); })
+                    .then(t => { const ds = buildDataset(t); if (!ds) throw new Error('empty'); ds.view = ds.order.slice(); state[a.key] = ds; renderTable(a.key); })
+                    .catch(() => { s.querySelector('.table-wrapper').innerHTML = '<div class="empty-msg">No prospects published yet.</div>'; });
+            });
+        })();
+
+        // Canvas 3D Background
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1500;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 10;
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMesh = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ size: 0.015, color: 0xffffff, transparent: true, opacity: 0.6 }));
+        scene.add(particlesMesh);
+        camera.position.z = 3;
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 500;
+            mouseY = (e.clientY - window.innerHeight / 2) / 500;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.y += 0.001 + (mouseX * 0.5 - particlesMesh.rotation.y) * 0.05;
+            particlesMesh.rotation.x += 0.001 + (mouseY * 0.5 - particlesMesh.rotation.x) * 0.05;
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
