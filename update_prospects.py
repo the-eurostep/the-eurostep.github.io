@@ -422,12 +422,16 @@ def main():
     cache.setdefault("events", {})
     cache.setdefault("profiles", {})
 
-    ratings = read_ratings(ROOT / "ratings", report)
+    rdir = next((d for d in ROOT.iterdir() if d.is_dir() and d.name.lower() == "ratings"), None)
+    if rdir is None:
+        print("ERRORE: non trovo la cartella 'ratings' (con i CSV dei voti) nella cartella principale del repository.")
+        return 1
+    ratings = read_ratings(rdir, report)
     if not ratings:
-        print("Nessun giocatore in ratings/*.csv: non cambio nulla.")
+        print(f"ERRORE: nessun giocatore letto da {rdir.name}/*.csv.")
         for e in report["errors"]:
             print("ERRORE:", e)
-        return 0 if not report["errors"] else 1
+        return 1
 
     ref_year = cfg.get("reference_year") or now().year
 
