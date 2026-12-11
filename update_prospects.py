@@ -42,7 +42,7 @@ AREAS = OrderedDict([
     ("offballgame", "Off-ball game"), ("perimeterdefense", "Perimeter defense"),
     ("interiordefense", "Interior defense"), ("ballhandling", "Ball-handling"), ("postupgame", "Post-up game"),
 ])
-DATA_COLS = ["Player", "Nationality", "Club", "Position", "Height", "Date of birth"]
+DATA_COLS = ["Player", "Nationality", "Height", "Date of birth"]
 HEAD = DATA_COLS + list(AREAS.values()) + ["Overall"]
 TABS = ["20", "19", "18", "17", "16"]
 
@@ -64,6 +64,14 @@ def name_keys(name):
     f = fold(name)
     toks = f.split()
     return {f, " ".join(sorted(toks))} if toks else set()
+
+
+def clean_country(t):
+    """'TürkiyeTUR' / 'Türkiye TUR' -> 'Türkiye'"""
+    t = " ".join(str(t or "").split())
+    t2 = re.sub(r"\s*\(?\b[A-Z]{3}\)?$", "", t)
+    t2 = re.sub(r"(?<=[a-zà-ÿ])[A-Z]{3}$", "", t2)
+    return t2.strip() or t
 
 
 def now():
@@ -495,7 +503,7 @@ def main():
             if old and not args.refresh and age_days is not None and age_days < 30 and old["data"].get("dob"):
                 continue
             prof = fetch_profile(fx, byid[pid])
-            if prof and (prof["dob"] or prof["height"] or prof["club"]):
+            if prof and (prof["dob"] or prof["height"]):
                 cache["profiles"][pid] = {"fetched": iso(now()), "data": prof}
             elif not old:
                 report["warnings"].append(f"Profilo FIBA illeggibile per ID {pid} ({byid[pid]['names'][0]}).")
@@ -511,9 +519,7 @@ def main():
         prof = cache["profiles"].get(pid, {}).get("data", {}) if pid else {}
         man = r["manual"]
         val = {
-            "Nationality": man.get("Nationality") or (rec["team_name"] if rec else ""),
-            "Club": man.get("Club") or prof.get("club", ""),
-            "Position": man.get("Position") or prof.get("position", ""),
+            "Nationality": clean_country(man.get("Nationality") or (rec["team_name"] if rec else "")),
             "Height": fmt_num(man.get("Height", "")) or prof.get("height", ""),
             "Date of birth": parse_dob(man.get("Date of birth", "")) or prof.get("dob", ""),
         }
@@ -527,7 +533,7 @@ def main():
                 report["lines"].append(f"SENZA DATA DI NASCITA  {r['name']}: non pubblicato (aggiungila a mano nel tuo file).")
                 continue
             report["lines"].append(f"SENZA DATA DI NASCITA  {r['name']}: messo nella fascia {tab} dal nome del file.")
-        row = [r["name"], val["Nationality"], val["Club"], val["Position"], val["Height"], val["Date of birth"]]
+        row = [r["name"], val["Nationality"], val["Height"], val["Date of birth"]]
         row += [r["ratings"].get(k, "") for k in AREAS] + [r["ratings"].get("overall", "")]
         tabs[tab].append(row)
 
