@@ -175,16 +175,27 @@ class Fetcher:
         self.delay = delay
         self.last = 0.0
         self.rp = urllib.robotparser.RobotFileParser()
-        self.rp.set_url(BASE + "/robots.txt")
-        self.robots_ok = True
+        self.robots_ok = False
+        self.robots_info = ""
         try:
-            self.rp.read()
-            cd = self.rp.crawl_delay(ROBOTS_AGENT)
-            if cd:
-                self.delay = max(self.delay, float(cd))
+            resp = self.ctx.request.get(BASE + "/robots.txt", headers={"User-Agent": UA}, timeout=30000)
+            st = resp.status
+            if st == 200:
+                self.rp.parse(resp.text().splitlines())
+                self.robots_ok = True
+                cd = self.rp.crawl_delay(ROBOTS_AGENT)
+                if cd:
+                    self.delay = max(self.delay, float(cd))
+                self.robots_info = "robots.txt letto (HTTP 200)."
+            elif st == 404:
+                self.rp.parse([])
+                self.robots_ok = True
+                self.robots_info = "robots.txt assente (HTTP 404): nessuna restrizione dichiarata."
+            else:
+                self.robots_info = f"robots.txt NON leggibile: il sito ha risposto HTTP {st}. Per prudenza non leggo nulla."
         except Exception as e:
-            print("robots.txt non leggibile:", e)
-            self.robots_ok = False
+            self.robots_info = f"robots.txt NON leggibile ({e}). Per prudenza non leggo nulla."
+        print(self.robots_info)
         self.dumps = 0
 
     def allowed(self, url):
@@ -438,8 +449,12 @@ def main():
     fx = None
     try:
         fx = Fetcher(args.delay)
+        report["lines"].insert(0, "ROBOTS  " + fx.robots_info)
+        if fx.robots_ok and not fx.rp.can_fetch(ROBOTS_AGENT, BASE + "/en/events/"):
+            report["lines"].insert(1, "ROBOTS  Il robots.txt di FIBA vieta la lettura delle pagine dei tornei: non leggo nulla.")
         print("Roster dei tornei...")
-        update_rosters(fx, cfg, cache, args.refresh, report, deadline)
+        if fx.robots_ok:
+            update_rosters(fx, cfg, cache, args.refresh, report, deadline)
         byid, idx = build_index(cache)
 
         # 1) trovo l'ID FIBA di ogni giocatore
