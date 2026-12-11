@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'ratings/**'            # parte da solo quando carichi nuovi file con i voti
+      - 'Ratings/**'
   schedule:
     - cron: '0 5 * * 1'         # ogni lunedi alle 5:00 UTC (6:00 ora italiana in inverno)
   workflow_dispatch:            # tasto manuale dalla tab Actions
