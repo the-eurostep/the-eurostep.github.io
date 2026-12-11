@@ -1,0 +1,63 @@
+name: Update Top European Prospects
+
+on:
+  push:
+    paths:
+      - 'ratings/**'            # parte da solo quando carichi nuovi file con i voti
+  schedule:
+    - cron: '0 5 * * 1'         # ogni lunedi alle 5:00 UTC (6:00 ora italiana in inverno)
+  workflow_dispatch:            # tasto manuale dalla tab Actions
+    inputs:
+      refresh:
+        description: 'Rileggi da zero tutti i tornei e tutti i profili FIBA (piu lento)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: update-prospects
+  cancel-in-progress: false
+
+jobs:
+  update-prospects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Build prospects tables
+        run: |
+          if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
+            python update_prospects.py --refresh
+          else
+            python update_prospects.py
+          fi
+
+      - name: Save debug pages (only if something was unreadable)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-pages
+          path: debug/
+          if-no-files-found: ignore
+
+      - name: Commit and push changes if any
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+          git add prospects data/fiba-cache.json data/prospects-report.md
+          git commit -m "Auto-update prospects tables [skip ci]" || exit 0
+          git pull --rebase origin ${{ github.ref_name }}
+          git push
