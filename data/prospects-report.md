@@ -1,4 +1,4 @@
-# Rapporto prospects (2026-12-11 14:02 UTC)
+# Rapporto prospects (2026-12-11 18:21 UTC)
 
 Anno di riferimento per le fasce d'eta': 2026
 
@@ -27,24 +27,24 @@ Anno di riferimento per le fasce d'eta': 2026
 - fiba-u16-eurobasket-2025: 120 giocatori
 - fiba-u16-eurobasket-2025-division-b: 151 giocatori
 - fiba-u16-eurobasket-2025-division-c: 56 giocatori
-- fiba-u18-eurobasket-2025: 116 giocatori
-- fiba-u18-eurobasket-2025-division-b: 149 giocatori
-- fiba-u18-eurobasket-2025-division-c: 68 giocatori
-- fiba-u19-basketball-world-cup-2025: 110 giocatori
-- fiba-u20-eurobasket-2025: 116 giocatori
-- fiba-u20-eurobasket-2025-division-b: 145 giocatori
 - fiba-u16-eurobasket-2026: 110 giocatori
 - fiba-u16-eurobasket-2026-division-b: 150 giocatori
 - fiba-u16-eurobasket-2026-division-c: 62 giocatori
 - fiba-u17-basketball-world-cup-2026: 114 giocatori
+- fiba-u18-eurobasket-2025: 116 giocatori
+- fiba-u18-eurobasket-2025-division-b: 149 giocatori
+- fiba-u18-eurobasket-2025-division-c: 68 giocatori
 - fiba-u18-eurobasket-2026: 119 giocatori
 - fiba-u18-eurobasket-2026-division-b: 148 giocatori
 - fiba-u18-eurobasket-2026-division-c: 56 giocatori
+- fiba-u19-basketball-world-cup-2025: 110 giocatori
+- fiba-u20-eurobasket-2025: 116 giocatori
+- fiba-u20-eurobasket-2025-division-b: 145 giocatori
 - fiba-u20-eurobasket-2026: 117 giocatori
 - fiba-u20-eurobasket-2026-division-b: 144 giocatori
 
 ## Tornei non trovati (4)
 - fiba-u17-basketball-world-cup-2025
-- fiba-u20-eurobasket-2025-division-c
 - fiba-u19-basketball-world-cup-2026
+- fiba-u20-eurobasket-2025-division-c
 - fiba-u20-eurobasket-2026-division-c
