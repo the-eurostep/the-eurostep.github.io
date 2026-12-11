@@ -1,0 +1,11 @@
+{
+  "years": [2025, 2026],
+  "reference_year": null,
+  "competitions": [
+    { "slug": "fiba-u16-eurobasket-{year}{division}", "divisions": ["", "-division-b", "-division-c"] },
+    { "slug": "fiba-u17-basketball-world-cup-{year}{division}", "divisions": [""] },
+    { "slug": "fiba-u18-eurobasket-{year}{division}", "divisions": ["", "-division-b", "-division-c"] },
+    { "slug": "fiba-u19-basketball-world-cup-{year}{division}", "divisions": [""] },
+    { "slug": "fiba-u20-eurobasket-{year}{division}", "divisions": ["", "-division-b", "-division-c"] }
+  ]
+}
