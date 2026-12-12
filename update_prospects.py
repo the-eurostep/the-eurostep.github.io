@@ -3,7 +3,7 @@
 Top European Prospects - aggiornamento automatico.
 
 Cosa fa:
- 1. Legge i file CSV con i voti (cartella ratings/): Player + 14 aree + Overall.
+ 1. Legge i file CSV con i voti (cartella ratings/): Player + 15 aree + Overall.
  2. Cerca sul sito FIBA i roster dei tornei indicati in prospects-config.json
     (solo per trovare l'ID FIBA dei giocatori dei tuoi file).
  3. Per i giocatori trovati legge il profilo FIBA: data di nascita, altezza, club, ruolo.
@@ -41,6 +41,7 @@ AREAS = OrderedDict([
     ("finishing", "Finishing"), ("passing", "Passing"), ("physicality", "Physicality"),
     ("offballgame", "Off-ball game"), ("perimeterdefense", "Perimeter defense"),
     ("interiordefense", "Interior defense"), ("ballhandling", "Ball-handling"), ("postupgame", "Post-up game"),
+    ("rebounding", "Rebounding"),
 ])
 DATA_COLS = ["Player", "Nationality", "Height", "Date of birth"]
 HEAD = DATA_COLS + list(AREAS.values()) + ["Overall"]
@@ -137,7 +138,7 @@ def read_ratings(folder, report):
             if n > best:
                 hdr_i, best = i, n
         if hdr_i is None or best < 6:
-            report["errors"].append(f"{f.name}: non trovo la riga con i nomi delle 14 aree (ne servono almeno 6).")
+            report["errors"].append(f"{f.name}: non trovo la riga con i nomi delle 15 aree (ne servono almeno 6).")
             continue
         header = [norm(c) for c in rows[hdr_i]]
         title = " ".join(" ".join(r) for r in rows[:hdr_i])
