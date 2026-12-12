@@ -2,19 +2,19 @@
     "standings": [
         {
             "Team": "OLYMPIACOS B.C.",
-            "GP": 15,
+            "GP": 16,
             "W": 12,
-            "L": 3,
-            "WinPct": ".800",
-            "raw_win_pct": 0.8
+            "L": 4,
+            "WinPct": ".750",
+            "raw_win_pct": 0.75
         },
         {
             "Team": "PANATHINAIKOS B.C.",
-            "GP": 15,
-            "W": 11,
+            "GP": 16,
+            "W": 12,
             "L": 4,
-            "WinPct": ".733",
-            "raw_win_pct": 0.733
+            "WinPct": ".750",
+            "raw_win_pct": 0.75
         },
         {
             "Team": "FENERBAHCE S.K.",
@@ -34,11 +34,19 @@
         },
         {
             "Team": "DUBAI",
-            "GP": 15,
-            "W": 10,
+            "GP": 16,
+            "W": 11,
             "L": 5,
-            "WinPct": ".667",
-            "raw_win_pct": 0.667
+            "WinPct": ".688",
+            "raw_win_pct": 0.688
+        },
+        {
+            "Team": "PARTIZAN MOZZART BET",
+            "GP": 16,
+            "W": 10,
+            "L": 6,
+            "WinPct": ".625",
+            "raw_win_pct": 0.625
         },
         {
             "Team": "PARIS BASKETBALL",
@@ -47,14 +55,6 @@
             "L": 6,
             "WinPct": ".625",
             "raw_win_pct": 0.625
-        },
-        {
-            "Team": "PARTIZAN MOZZART BET",
-            "GP": 15,
-            "W": 9,
-            "L": 6,
-            "WinPct": ".600",
-            "raw_win_pct": 0.6
         },
         {
             "Team": "REAL MADRID BALONCESTO",
@@ -73,15 +73,15 @@
             "raw_win_pct": 0.562
         },
         {
-            "Team": "FC BARCELONA BASQUET",
-            "GP": 15,
+            "Team": "HAPOEL TEL AVIV B.C.",
+            "GP": 16,
             "W": 8,
-            "L": 7,
-            "WinPct": ".533",
-            "raw_win_pct": 0.533
+            "L": 8,
+            "WinPct": ".500",
+            "raw_win_pct": 0.5
         },
         {
-            "Team": "HAPOEL TEL AVIV B.C.",
+            "Team": "FC BARCELONA BASQUET",
             "GP": 16,
             "W": 8,
             "L": 8,
@@ -98,19 +98,11 @@
         },
         {
             "Team": "VIRTUS OLIDATA BOLOGNA",
-            "GP": 15,
-            "W": 6,
+            "GP": 16,
+            "W": 7,
             "L": 9,
-            "WinPct": ".400",
-            "raw_win_pct": 0.4
-        },
-        {
-            "Team": "BESIKTAS",
-            "GP": 15,
-            "W": 6,
-            "L": 9,
-            "WinPct": ".400",
-            "raw_win_pct": 0.4
+            "WinPct": ".438",
+            "raw_win_pct": 0.438
         },
         {
             "Team": "ANADOLU EFES",
@@ -129,12 +121,12 @@
             "raw_win_pct": 0.375
         },
         {
-            "Team": "MACCABI RAPYD TEL AVIV",
-            "GP": 15,
-            "W": 4,
-            "L": 11,
-            "WinPct": ".267",
-            "raw_win_pct": 0.267
+            "Team": "BESIKTAS",
+            "GP": 16,
+            "W": 6,
+            "L": 10,
+            "WinPct": ".375",
+            "raw_win_pct": 0.375
         },
         {
             "Team": "BAYERN MUNCHEN",
@@ -146,6 +138,14 @@
         },
         {
             "Team": "BASKONIA",
+            "GP": 16,
+            "W": 4,
+            "L": 12,
+            "WinPct": ".250",
+            "raw_win_pct": 0.25
+        },
+        {
+            "Team": "MACCABI RAPYD TEL AVIV",
             "GP": 16,
             "W": 4,
             "L": 12,
