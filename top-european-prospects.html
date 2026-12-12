@@ -227,6 +227,7 @@
                     <tr><td>Basketball IQ</td><td>Shot selection, reads, decision making, ability to keep or capitalize the advantage</td></tr>
                     <tr><td>Perimeter defense</td><td>Lateral quickness, steal timing, hands activity, ability to stay in front of the opponent</td></tr>
                     <tr><td>Interior defense</td><td>Rim protection, rim deterrence, help timing, ability to not commit fouls</td></tr>
+                    <tr><td>Rebounding</td><td>Offensive and defensive rebounding ability, rebound positioning and timing</td></tr>
                     <tr><td>Intangibles</td><td>Mentality, leadership, hustle, effort, competitiveness</td></tr>
                     <tr><td>Team impact</td><td>Ability to play with and for the teammates, ability to make the team improve</td></tr>
                     <tr><td>Ceiling</td><td>Real chances of improvement based on all the characteristics mentioned before</td></tr>
@@ -283,16 +284,17 @@
             { key: '17', label: '17 Year Olds',    file: 'prospects/age-17.csv' },
             { key: '16', label: '16 or Younger',   file: 'prospects/age-16.csv' }
         ];
-        // Le 14 aree valutate (chiave = nome colonna senza spazi/trattini, in minuscolo)
+        // Le 15 aree valutate (chiave = nome colonna senza spazi/trattini, in minuscolo)
         const AREA_LABELS = {
             jumpshot: 'Jumpshot', finishing: 'Finishing', ballhandling: 'Ball-handling', passing: 'Passing',
             offballgame: 'Off-ball game', postupgame: 'Post-up game', perimeterdefense: 'Perimeter defense',
-            interiordefense: 'Interior defense', athleticism: 'Athleticism', physicality: 'Physicality',
+            interiordefense: 'Interior defense', rebounding: 'Rebounding', athleticism: 'Athleticism', physicality: 'Physicality',
             basketballiq: 'Basketball IQ', intangibles: 'Intangibles', teamimpact: 'Team impact', ceiling: 'Ceiling'
         };
         const GROUPS = [
             ['Offense', ['jumpshot', 'finishing', 'ballhandling', 'passing', 'offballgame', 'postupgame']],
             ['Defense', ['perimeterdefense', 'interiordefense']],
+            ['Rebounding', ['rebounding']],
             ['Physical', ['athleticism', 'physicality']],
             ['Mind & Impact', ['basketballiq', 'intangibles', 'teamimpact']],
             ['Potential', ['ceiling']]
