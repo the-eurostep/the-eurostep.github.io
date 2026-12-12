@@ -129,6 +129,14 @@
         /* ===== Mobile: card partita su una riga (max 2) e box score compatti ===== */
         @media (max-width: 768px) {
             .games-container { padding: 0 12px; margin: 24px auto; }
+            .date-nav-wrapper { flex-direction: row; align-items: center; gap: 8px; padding: 10px; }
+            .month-indicator { flex: 0 0 auto; }
+            #currentMonthLabel { display: none; }
+            .rounds-scroll-container { flex: 1 1 auto; min-width: 0; padding-bottom: 0; scrollbar-width: none; }
+            .rounds-scroll-container::-webkit-scrollbar { display: none; }
+            .round-btn { padding: 10px 14px; font-size: 0.75rem; }
+            .arrow-btn { width: 36px; height: 36px; }
+            .custom-calendar-popup { min-width: 260px; max-width: calc(100vw - 48px); }
             .match-main-row { display: flex; flex-direction: column; align-items: stretch; padding: 14px 12px; gap: 10px; text-align: center; }
             .match-info, .match-info.right { text-align: center !important; min-width: 0; }
             .teams-matchup { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; }
@@ -261,6 +269,13 @@
             }
 
             document.getElementById('currentMonthLabel').textContent = baseDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            // Porta il giorno selezionato al centro della barra (utile su mobile, dove la barra scorre)
+            const activeBtn = container.querySelector('.round-btn.active');
+            if (activeBtn) {
+                const cr = container.getBoundingClientRect(), br = activeBtn.getBoundingClientRect();
+                container.scrollLeft += (br.left - cr.left) - (cr.width - br.width) / 2;
+            }
         }
 
         function renderGames() {
