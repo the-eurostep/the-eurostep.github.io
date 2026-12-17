@@ -1166,6 +1166,18 @@
     ],
     "BAR": [
       {
+        "code": "015573",
+        "name": "DAIN",
+        "surname": "DAINJA",
+        "number": "42",
+        "position": "Center",
+        "height": 206,
+        "weight": 115,
+        "nationality": "United States of America",
+        "birthDate": "2002-07-16T00:00:00",
+        "image": ""
+      },
+      {
         "code": "009661",
         "name": "KILLIAN",
         "surname": "HAYES",
@@ -2631,6 +2643,18 @@
       }
     ],
     "OLY": [
+      {
+        "code": "007853",
+        "name": "SHAQUIELLE",
+        "surname": "MCKISSIC",
+        "number": "77",
+        "position": "Guard",
+        "height": 196,
+        "weight": 95,
+        "nationality": "United States of America",
+        "birthDate": "1990-08-17T00:00:00",
+        "image": ""
+      },
       {
         "code": "015402",
         "name": "JOHN",
