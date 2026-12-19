@@ -257141,6 +257141,18 @@
                 "boxscore": null
             },
             {
+                "id": "401910316",
+                "time": "19:00 ET / 01:00 CET",
+                "status": "upcoming",
+                "homeTeam": "New York Knicks",
+                "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+                "homeScore": 0,
+                "awayTeam": "Denver Nuggets",
+                "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+                "awayScore": 0,
+                "boxscore": null
+            },
+            {
                 "id": "401910315",
                 "time": "19:30 ET / 01:30 CET",
                 "status": "upcoming",
@@ -257153,20 +257165,8 @@
                 "boxscore": null
             },
             {
-                "id": "401910316",
-                "time": "19:30 ET / 01:30 CET",
-                "status": "upcoming",
-                "homeTeam": "New York Knicks",
-                "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-                "homeScore": 0,
-                "awayTeam": "Denver Nuggets",
-                "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-                "awayScore": 0,
-                "boxscore": null
-            },
-            {
                 "id": "401910317",
-                "time": "20:00 ET / 02:00 CET",
+                "time": "21:30 ET / 03:30 CET",
                 "status": "upcoming",
                 "homeTeam": "Minnesota Timberwolves",
                 "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
@@ -257178,7 +257178,7 @@
             },
             {
                 "id": "401910318",
-                "time": "22:00 ET / 04:00 CET",
+                "time": "22:30 ET / 04:30 CET",
                 "status": "upcoming",
                 "homeTeam": "LA Clippers",
                 "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
