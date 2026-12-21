@@ -265452,26 +265452,26 @@
                 "boxscore": null
             },
             {
-                "id": "401910325",
-                "time": "22:00 ET / 04:00 CET",
-                "status": "upcoming",
-                "homeTeam": "Portland Trail Blazers",
-                "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-                "homeScore": 0,
-                "awayTeam": "Orlando Magic",
-                "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-                "awayScore": 0,
-                "boxscore": null
-            },
-            {
                 "id": "401910326",
-                "time": "23:00 ET / 05:00 CET",
+                "time": "22:00 ET / 04:00 CET",
                 "status": "upcoming",
                 "homeTeam": "Golden State Warriors",
                 "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
                 "homeScore": 0,
                 "awayTeam": "Sacramento Kings",
                 "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+                "awayScore": 0,
+                "boxscore": null
+            },
+            {
+                "id": "401910325",
+                "time": "23:00 ET / 05:00 CET",
+                "status": "upcoming",
+                "homeTeam": "Portland Trail Blazers",
+                "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+                "homeScore": 0,
+                "awayTeam": "Orlando Magic",
+                "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
                 "awayScore": 0,
                 "boxscore": null
             }
