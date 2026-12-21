@@ -1800,6 +1800,18 @@
         "experience": "N/A"
       },
       {
+        "id": 1325125,
+        "name": "Blake",
+        "surname": "Wesley",
+        "number": "20",
+        "position": "SG",
+        "height": "6' 4\"",
+        "weight": "190 lbs",
+        "birthDate": "2003-03-16",
+        "birthPlace": "South Bend, Indiana, United States",
+        "experience": "4 yrs"
+      },
+      {
         "id": 1402709,
         "name": "Jarace",
         "surname": "Walker",
@@ -4112,18 +4124,6 @@
         "birthDate": "2002-01-10",
         "birthPlace": "Pontiac, Michigan, United States",
         "experience": "5 yrs"
-      },
-      {
-        "id": 1325125,
-        "name": "Blake",
-        "surname": "Wesley",
-        "number": "20",
-        "position": "SG",
-        "height": "6' 4\"",
-        "weight": "190 lbs",
-        "birthDate": "2003-03-16",
-        "birthPlace": "South Bend, Indiana, United States",
-        "experience": "4 yrs"
       },
       {
         "id": 1402304,
