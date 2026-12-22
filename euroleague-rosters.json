@@ -52,7 +52,7 @@
       "code": "HTA",
       "name": "Hapoel IBI Tel Aviv",
       "image": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
-      "headCoach": "DIMITRIS ITOUDIS"
+      "headCoach": "SERGIO SCARIOLO"
     },
     {
       "code": "BAS",
@@ -535,6 +535,18 @@
       }
     ],
     "BES": [
+      {
+        "code": "015181",
+        "name": "REGINALD",
+        "surname": "PERRY",
+        "number": "3",
+        "position": "Center",
+        "height": 205,
+        "weight": null,
+        "nationality": "United States of America",
+        "birthDate": "2000-03-21T00:00:00",
+        "image": ""
+      },
       {
         "code": "015550",
         "name": "MADY",
