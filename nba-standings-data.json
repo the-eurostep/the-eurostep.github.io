@@ -54,16 +54,16 @@
         },
         {
             "Team": "DETROIT PISTONS",
-            "W": 16,
+            "W": 17,
             "L": 12,
-            "WinPct": ".571",
-            "raw_win_pct": 0.571,
+            "WinPct": ".586",
+            "raw_win_pct": 0.586,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "4.5",
-            "raw_gb": 4.5
+            "GB": "4",
+            "raw_gb": 4.0
         },
         {
             "Team": "ORLANDO MAGIC",
@@ -107,15 +107,15 @@
         {
             "Team": "TORONTO RAPTORS",
             "W": 12,
-            "L": 16,
-            "WinPct": ".429",
-            "raw_win_pct": 0.429,
+            "L": 17,
+            "WinPct": ".414",
+            "raw_win_pct": 0.414,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "8.5",
-            "raw_gb": 8.5
+            "GB": "9",
+            "raw_gb": 9.0
         },
         {
             "Team": "CHICAGO BULLS",
@@ -157,6 +157,19 @@
             "raw_gb": 10.0
         },
         {
+            "Team": "WASHINGTON WIZARDS",
+            "W": 11,
+            "L": 19,
+            "WinPct": ".367",
+            "raw_win_pct": 0.367,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "10.5",
+            "raw_gb": 10.5
+        },
+        {
             "Team": "CHARLOTTE HORNETS",
             "W": 10,
             "L": 18,
@@ -168,19 +181,6 @@
             "Streak": "",
             "GB": "10.5",
             "raw_gb": 10.5
-        },
-        {
-            "Team": "WASHINGTON WIZARDS",
-            "W": 10,
-            "L": 19,
-            "WinPct": ".345",
-            "raw_win_pct": 0.345,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
-            "GB": "11",
-            "raw_gb": 11.0
         },
         {
             "Team": "MILWAUKEE BUCKS",
@@ -263,24 +263,24 @@
             "raw_gb": 5.0
         },
         {
+            "Team": "DALLAS MAVERICKS",
+            "W": 17,
+            "L": 11,
+            "WinPct": ".607",
+            "raw_win_pct": 0.607,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "6.5",
+            "raw_gb": 6.5
+        },
+        {
             "Team": "PORTLAND TRAIL BLAZERS",
             "W": 17,
             "L": 12,
             "WinPct": ".586",
             "raw_win_pct": 0.586,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
-            "GB": "7",
-            "raw_gb": 7.0
-        },
-        {
-            "Team": "DALLAS MAVERICKS",
-            "W": 16,
-            "L": 11,
-            "WinPct": ".593",
-            "raw_win_pct": 0.593,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -304,28 +304,28 @@
         {
             "Team": "OKLAHOMA CITY THUNDER",
             "W": 15,
-            "L": 13,
-            "WinPct": ".536",
-            "raw_win_pct": 0.536,
+            "L": 14,
+            "WinPct": ".517",
+            "raw_win_pct": 0.517,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "8.5",
-            "raw_gb": 8.5
+            "GB": "9",
+            "raw_gb": 9.0
         },
         {
             "Team": "GOLDEN STATE WARRIORS",
             "W": 15,
-            "L": 13,
-            "WinPct": ".536",
-            "raw_win_pct": 0.536,
+            "L": 14,
+            "WinPct": ".517",
+            "raw_win_pct": 0.517,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "8.5",
-            "raw_gb": 8.5
+            "GB": "9",
+            "raw_gb": 9.0
         },
         {
             "Team": "PHOENIX SUNS",
