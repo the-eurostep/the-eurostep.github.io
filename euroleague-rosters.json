@@ -118,7 +118,7 @@
       "code": "ZAL",
       "name": "Zalgiris Kaunas",
       "image": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-      "headCoach": "MANTAS SERNIUS"
+      "headCoach": "DARIUS SONGAILA"
     }
   ],
   "rosters": {
@@ -946,18 +946,6 @@
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/d37da46b-3d80-49da-b17f-da29dc096626.png"
       },
       {
-        "code": "014163",
-        "name": "JARED",
-        "surname": "BUTLER",
-        "number": "6",
-        "position": "Guard",
-        "height": 191,
-        "weight": 88,
-        "nationality": "United States of America",
-        "birthDate": "2000-08-25T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/df3943a2-33b5-43e8-9922-bc85f4c4c84e.png"
-      },
-      {
         "code": "014094",
         "name": "STEFAN",
         "surname": "MILJENOVIC",
@@ -1420,6 +1408,18 @@
     ],
     "MUN": [
       {
+        "code": "015152",
+        "name": "EUGENE",
+        "surname": "GERMAN",
+        "number": "2",
+        "position": "Guard",
+        "height": 182,
+        "weight": 84,
+        "nationality": "United States of America",
+        "birthDate": "1997-12-02T00:00:00",
+        "image": ""
+      },
+      {
         "code": "013541",
         "name": "CASPAR",
         "surname": "VOSSENBERG",
@@ -1820,6 +1820,18 @@
     ],
     "HTA": [
       {
+        "code": "014163",
+        "name": "JARED",
+        "surname": "BUTLER",
+        "number": "8",
+        "position": "Guard",
+        "height": 191,
+        "weight": 88,
+        "nationality": "United States of America",
+        "birthDate": "2000-08-25T00:00:00",
+        "image": ""
+      },
+      {
         "code": "011193",
         "name": "TAMIR",
         "surname": "BLATT",
@@ -1890,18 +1902,6 @@
         "nationality": "United States of America",
         "birthDate": "1997-06-17T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/b350f00d-6100-4b6c-8011-c7a5a5507f1f.png"
-      },
-      {
-        "code": "015152",
-        "name": "EUGENE",
-        "surname": "GERMAN",
-        "number": "1",
-        "position": "Guard",
-        "height": 182,
-        "weight": 84,
-        "nationality": "United States of America",
-        "birthDate": "1997-12-02T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/8ff2e8e8-b816-4921-9b41-a26a73eb05eb.png"
       },
       {
         "code": "015151",
