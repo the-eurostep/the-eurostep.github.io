@@ -244,18 +244,6 @@
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/bcca0fec-d463-42c1-942e-4d32eaebec50.png"
       },
       {
-        "code": "009754",
-        "name": "JORDAN",
-        "surname": "LOYD",
-        "number": "3",
-        "position": "Guard",
-        "height": 193,
-        "weight": 95,
-        "nationality": "United States of America",
-        "birthDate": "1993-07-27T00:00:00",
-        "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/e404b8ed-9a3b-480e-8b3f-ce49905188b5.png"
-      },
-      {
         "code": "013431",
         "name": "DARIUS",
         "surname": "KARUTASU",
@@ -1425,7 +1413,7 @@
         "surname": "VOSSENBERG",
         "number": "37",
         "position": "Guard",
-        "height": 202,
+        "height": 203,
         "weight": 96,
         "nationality": "Germany",
         "birthDate": "2009-03-17T00:00:00",
@@ -2656,6 +2644,18 @@
     ],
     "OLY": [
       {
+        "code": "009754",
+        "name": "JORDAN",
+        "surname": "LOYD",
+        "number": "10",
+        "position": "Guard",
+        "height": 193,
+        "weight": 95,
+        "nationality": "United States of America",
+        "birthDate": "1993-07-27T00:00:00",
+        "image": ""
+      },
+      {
         "code": "007853",
         "name": "SHAQUIELLE",
         "surname": "MCKISSIC",
@@ -2915,8 +2915,8 @@
         "surname": "VARVARITIS",
         "number": "12",
         "position": "Guard",
-        "height": 203,
-        "weight": 81,
+        "height": 205,
+        "weight": 82,
         "nationality": "Greece",
         "birthDate": "2010-05-01T00:00:00",
         "image": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/7d1fae9d-034c-4483-9f3e-64107fe76201.png"
