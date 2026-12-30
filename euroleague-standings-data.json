@@ -10,35 +10,35 @@
         },
         {
             "Team": "FENERBAHCE S.K.",
-            "GP": 19,
-            "W": 14,
+            "GP": 20,
+            "W": 15,
             "L": 5,
-            "WinPct": ".737",
-            "raw_win_pct": 0.737
-        },
-        {
-            "Team": "PANATHINAIKOS B.C.",
-            "GP": 19,
-            "W": 13,
-            "L": 6,
-            "WinPct": ".684",
-            "raw_win_pct": 0.684
+            "WinPct": ".750",
+            "raw_win_pct": 0.75
         },
         {
             "Team": "VALENCIA BASKET CLUB",
-            "GP": 19,
-            "W": 13,
+            "GP": 20,
+            "W": 14,
             "L": 6,
-            "WinPct": ".684",
-            "raw_win_pct": 0.684
+            "WinPct": ".700",
+            "raw_win_pct": 0.7
         },
         {
             "Team": "DUBAI",
-            "GP": 19,
-            "W": 13,
+            "GP": 20,
+            "W": 14,
             "L": 6,
-            "WinPct": ".684",
-            "raw_win_pct": 0.684
+            "WinPct": ".700",
+            "raw_win_pct": 0.7
+        },
+        {
+            "Team": "PANATHINAIKOS B.C.",
+            "GP": 20,
+            "W": 13,
+            "L": 7,
+            "WinPct": ".650",
+            "raw_win_pct": 0.65
         },
         {
             "Team": "RED STAR BELGRADE",
@@ -49,31 +49,15 @@
             "raw_win_pct": 0.632
         },
         {
-            "Team": "REAL MADRID BALONCESTO",
-            "GP": 19,
-            "W": 10,
+            "Team": "PARTIZAN MOZZART BET",
+            "GP": 20,
+            "W": 11,
             "L": 9,
-            "WinPct": ".526",
-            "raw_win_pct": 0.526
+            "WinPct": ".550",
+            "raw_win_pct": 0.55
         },
         {
             "Team": "VIRTUS OLIDATA BOLOGNA",
-            "GP": 19,
-            "W": 10,
-            "L": 9,
-            "WinPct": ".526",
-            "raw_win_pct": 0.526
-        },
-        {
-            "Team": "PARTIZAN MOZZART BET",
-            "GP": 19,
-            "W": 10,
-            "L": 9,
-            "WinPct": ".526",
-            "raw_win_pct": 0.526
-        },
-        {
-            "Team": "BC ZALGIRIS",
             "GP": 19,
             "W": 10,
             "L": 9,
@@ -89,12 +73,28 @@
             "raw_win_pct": 0.526
         },
         {
-            "Team": "HAPOEL TEL AVIV B.C.",
-            "GP": 19,
-            "W": 9,
+            "Team": "REAL MADRID BALONCESTO",
+            "GP": 20,
+            "W": 10,
             "L": 10,
-            "WinPct": ".474",
-            "raw_win_pct": 0.474
+            "WinPct": ".500",
+            "raw_win_pct": 0.5
+        },
+        {
+            "Team": "HAPOEL TEL AVIV B.C.",
+            "GP": 20,
+            "W": 10,
+            "L": 10,
+            "WinPct": ".500",
+            "raw_win_pct": 0.5
+        },
+        {
+            "Team": "BC ZALGIRIS",
+            "GP": 20,
+            "W": 10,
+            "L": 10,
+            "WinPct": ".500",
+            "raw_win_pct": 0.5
         },
         {
             "Team": "FC BARCELONA BASQUET",
@@ -121,14 +121,6 @@
             "raw_win_pct": 0.368
         },
         {
-            "Team": "BASKONIA",
-            "GP": 19,
-            "W": 6,
-            "L": 13,
-            "WinPct": ".316",
-            "raw_win_pct": 0.316
-        },
-        {
             "Team": "BESIKTAS",
             "GP": 19,
             "W": 6,
@@ -137,12 +129,12 @@
             "raw_win_pct": 0.316
         },
         {
-            "Team": "MACCABI RAPYD TEL AVIV",
-            "GP": 19,
-            "W": 5,
+            "Team": "BASKONIA",
+            "GP": 20,
+            "W": 6,
             "L": 14,
-            "WinPct": ".263",
-            "raw_win_pct": 0.263
+            "WinPct": ".300",
+            "raw_win_pct": 0.3
         },
         {
             "Team": "BAYERN MUNCHEN",
@@ -151,6 +143,14 @@
             "L": 14,
             "WinPct": ".263",
             "raw_win_pct": 0.263
+        },
+        {
+            "Team": "MACCABI RAPYD TEL AVIV",
+            "GP": 20,
+            "W": 5,
+            "L": 15,
+            "WinPct": ".250",
+            "raw_win_pct": 0.25
         },
         {
             "Team": "LDLC ASVEL",
