@@ -15,29 +15,29 @@
         },
         {
             "Team": "PHILADELPHIA 76ERS",
-            "W": 21,
+            "W": 22,
             "L": 11,
-            "WinPct": ".656",
-            "raw_win_pct": 0.656,
+            "WinPct": ".667",
+            "raw_win_pct": 0.667,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "3",
-            "raw_gb": 3.0
+            "GB": "2.5",
+            "raw_gb": 2.5
         },
         {
             "Team": "MIAMI HEAT",
             "W": 20,
-            "L": 12,
-            "WinPct": ".625",
-            "raw_win_pct": 0.625,
+            "L": 13,
+            "WinPct": ".606",
+            "raw_win_pct": 0.606,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "4",
-            "raw_gb": 4.0
+            "GB": "4.5",
+            "raw_gb": 4.5
         },
         {
             "Team": "DETROIT PISTONS",
@@ -54,29 +54,29 @@
         },
         {
             "Team": "ATLANTA HAWKS",
-            "W": 18,
+            "W": 19,
             "L": 13,
-            "WinPct": ".581",
-            "raw_win_pct": 0.581,
+            "WinPct": ".594",
+            "raw_win_pct": 0.594,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "5.5",
-            "raw_gb": 5.5
+            "GB": "5",
+            "raw_gb": 5.0
         },
         {
             "Team": "ORLANDO MAGIC",
             "W": 17,
-            "L": 14,
-            "WinPct": ".548",
-            "raw_win_pct": 0.548,
+            "L": 15,
+            "WinPct": ".531",
+            "raw_win_pct": 0.531,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "6.5",
-            "raw_gb": 6.5
+            "GB": "7",
+            "raw_gb": 7.0
         },
         {
             "Team": "NEW YORK KNICKS",
@@ -106,6 +106,19 @@
         },
         {
             "Team": "INDIANA PACERS",
+            "W": 15,
+            "L": 18,
+            "WinPct": ".455",
+            "raw_win_pct": 0.455,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "9.5",
+            "raw_gb": 9.5
+        },
+        {
+            "Team": "CHARLOTTE HORNETS",
             "W": 14,
             "L": 18,
             "WinPct": ".438",
@@ -116,32 +129,6 @@
             "Streak": "",
             "GB": "10",
             "raw_gb": 10.0
-        },
-        {
-            "Team": "CHICAGO BULLS",
-            "W": 13,
-            "L": 18,
-            "WinPct": ".419",
-            "raw_win_pct": 0.419,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
-            "GB": "10.5",
-            "raw_gb": 10.5
-        },
-        {
-            "Team": "CHARLOTTE HORNETS",
-            "W": 13,
-            "L": 18,
-            "WinPct": ".419",
-            "raw_win_pct": 0.419,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
-            "GB": "10.5",
-            "raw_gb": 10.5
         },
         {
             "Team": "TORONTO RAPTORS",
@@ -157,17 +144,30 @@
             "raw_gb": 11.0
         },
         {
-            "Team": "BROOKLYN NETS",
-            "W": 12,
-            "L": 20,
-            "WinPct": ".375",
-            "raw_win_pct": 0.375,
+            "Team": "CHICAGO BULLS",
+            "W": 13,
+            "L": 19,
+            "WinPct": ".406",
+            "raw_win_pct": 0.406,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "12",
-            "raw_gb": 12.0
+            "GB": "11",
+            "raw_gb": 11.0
+        },
+        {
+            "Team": "BROOKLYN NETS",
+            "W": 12,
+            "L": 21,
+            "WinPct": ".364",
+            "raw_win_pct": 0.364,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "12.5",
+            "raw_gb": 12.5
         },
         {
             "Team": "WASHINGTON WIZARDS",
@@ -185,24 +185,24 @@
         {
             "Team": "MILWAUKEE BUCKS",
             "W": 5,
-            "L": 28,
-            "WinPct": ".152",
-            "raw_win_pct": 0.152,
+            "L": 29,
+            "WinPct": ".147",
+            "raw_win_pct": 0.147,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "19.5",
-            "raw_gb": 19.5
+            "GB": "20",
+            "raw_gb": 20.0
         }
     ],
     "western": [
         {
             "Team": "SAN ANTONIO SPURS",
-            "W": 28,
+            "W": 29,
             "L": 6,
-            "WinPct": ".824",
-            "raw_win_pct": 0.824,
+            "WinPct": ".829",
+            "raw_win_pct": 0.829,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -212,10 +212,10 @@
         },
         {
             "Team": "LOS ANGELES LAKERS",
-            "W": 24,
+            "W": 25,
             "L": 8,
-            "WinPct": ".750",
-            "raw_win_pct": 0.75,
+            "WinPct": ".758",
+            "raw_win_pct": 0.758,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -226,15 +226,15 @@
         {
             "Team": "HOUSTON ROCKETS",
             "W": 22,
-            "L": 9,
-            "WinPct": ".710",
-            "raw_win_pct": 0.71,
+            "L": 10,
+            "WinPct": ".688",
+            "raw_win_pct": 0.688,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "4.5",
-            "raw_gb": 4.5
+            "GB": "5.5",
+            "raw_gb": 5.5
         },
         {
             "Team": "MINNESOTA TIMBERWOLVES",
@@ -246,34 +246,47 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "6",
-            "raw_gb": 6.0
+            "GB": "6.5",
+            "raw_gb": 6.5
         },
         {
             "Team": "MEMPHIS GRIZZLIES",
             "W": 22,
-            "L": 12,
-            "WinPct": ".647",
-            "raw_win_pct": 0.647,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
-            "GB": "6",
-            "raw_gb": 6.0
-        },
-        {
-            "Team": "DALLAS MAVERICKS",
-            "W": 19,
-            "L": 11,
-            "WinPct": ".633",
-            "raw_win_pct": 0.633,
+            "L": 13,
+            "WinPct": ".629",
+            "raw_win_pct": 0.629,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
             "GB": "7",
             "raw_gb": 7.0
+        },
+        {
+            "Team": "DALLAS MAVERICKS",
+            "W": 20,
+            "L": 11,
+            "WinPct": ".645",
+            "raw_win_pct": 0.645,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "7",
+            "raw_gb": 7.0
+        },
+        {
+            "Team": "OKLAHOMA CITY THUNDER",
+            "W": 19,
+            "L": 14,
+            "WinPct": ".576",
+            "raw_win_pct": 0.576,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "9",
+            "raw_gb": 9.0
         },
         {
             "Team": "DENVER NUGGETS",
@@ -285,28 +298,15 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "8.5",
-            "raw_gb": 8.5
-        },
-        {
-            "Team": "OKLAHOMA CITY THUNDER",
-            "W": 18,
-            "L": 14,
-            "WinPct": ".562",
-            "raw_win_pct": 0.562,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
             "GB": "9",
             "raw_gb": 9.0
         },
         {
             "Team": "PORTLAND TRAIL BLAZERS",
-            "W": 17,
+            "W": 18,
             "L": 15,
-            "WinPct": ".531",
-            "raw_win_pct": 0.531,
+            "WinPct": ".545",
+            "raw_win_pct": 0.545,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
@@ -324,8 +324,8 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "11",
-            "raw_gb": 11.0
+            "GB": "11.5",
+            "raw_gb": 11.5
         },
         {
             "Team": "GOLDEN STATE WARRIORS",
@@ -337,8 +337,8 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "11.5",
-            "raw_gb": 11.5
+            "GB": "12",
+            "raw_gb": 12.0
         },
         {
             "Team": "UTAH JAZZ",
@@ -350,8 +350,8 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "18.5",
-            "raw_gb": 18.5
+            "GB": "19",
+            "raw_gb": 19.0
         },
         {
             "Team": "NEW ORLEANS PELICANS",
@@ -363,34 +363,34 @@
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "20",
-            "raw_gb": 20.0
-        },
-        {
-            "Team": "LOS ANGELES CLIPPERS",
-            "W": 6,
-            "L": 25,
-            "WinPct": ".194",
-            "raw_win_pct": 0.194,
-            "Home": "0-0",
-            "Road": "0-0",
-            "Last10": "0-0",
-            "Streak": "",
             "GB": "20.5",
             "raw_gb": 20.5
         },
         {
-            "Team": "SACRAMENTO KINGS",
-            "W": 4,
+            "Team": "LOS ANGELES CLIPPERS",
+            "W": 6,
             "L": 26,
-            "WinPct": ".133",
-            "raw_win_pct": 0.133,
+            "WinPct": ".188",
+            "raw_win_pct": 0.188,
             "Home": "0-0",
             "Road": "0-0",
             "Last10": "0-0",
             "Streak": "",
-            "GB": "22",
-            "raw_gb": 22.0
+            "GB": "21.5",
+            "raw_gb": 21.5
+        },
+        {
+            "Team": "SACRAMENTO KINGS",
+            "W": 4,
+            "L": 27,
+            "WinPct": ".129",
+            "raw_win_pct": 0.129,
+            "Home": "0-0",
+            "Road": "0-0",
+            "Last10": "0-0",
+            "Streak": "",
+            "GB": "23",
+            "raw_gb": 23.0
         }
     ]
 }
