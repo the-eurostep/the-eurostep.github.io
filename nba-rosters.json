@@ -3110,6 +3110,18 @@
     ],
     "27": [
       {
+        "id": 468895,
+        "name": "Draymond",
+        "surname": "Green",
+        "number": "23",
+        "position": "PF",
+        "height": "6' 6\"",
+        "weight": "240 lbs",
+        "birthDate": "1990-03-04",
+        "birthPlace": "Saginaw, Michigan, United States",
+        "experience": "14 yrs"
+      },
+      {
         "id": 512053,
         "name": "Khris",
         "surname": "Middleton",
@@ -3119,18 +3131,6 @@
         "weight": "222 lbs",
         "birthDate": "1991-08-12",
         "birthPlace": "North Charleston, South Carolina, United States",
-        "experience": "14 yrs"
-      },
-      {
-        "id": 603096,
-        "name": "Anthony",
-        "surname": "Davis",
-        "number": "23",
-        "position": "PF",
-        "height": "6' 10\"",
-        "weight": "253 lbs",
-        "birthDate": "1993-03-11",
-        "birthPlace": "Chicago, Illinois, United States",
         "experience": "14 yrs"
       },
       {
@@ -3144,6 +3144,18 @@
         "birthDate": "1992-10-17",
         "birthPlace": "Charlottesville, Virginia, United States",
         "experience": "N/A"
+      },
+      {
+        "id": 877869,
+        "name": "Kristaps",
+        "surname": "Porzingis",
+        "number": "7",
+        "position": "PF",
+        "height": "7' 2\"",
+        "weight": "240 lbs",
+        "birthDate": "1995-08-02",
+        "birthPlace": "Liepaja, Latvia",
+        "experience": "11 yrs"
       },
       {
         "id": 1061507,
@@ -3312,6 +3324,18 @@
         "birthDate": "1998-09-19",
         "birthPlace": "Lubbock, Texas, United States",
         "experience": "8 yrs"
+      },
+      {
+        "id": 1231366,
+        "name": "Moses",
+        "surname": "Moody",
+        "number": "4",
+        "position": "SF",
+        "height": "6' 5\"",
+        "weight": "217 lbs",
+        "birthDate": "2002-05-31",
+        "birthPlace": "Little Rock, Arkansas, United States",
+        "experience": "5 yrs"
       },
       {
         "id": 1460113,
@@ -3788,15 +3812,15 @@
         "experience": "15 yrs"
       },
       {
-        "id": 468895,
-        "name": "Draymond",
-        "surname": "Green",
+        "id": 603096,
+        "name": "Anthony",
+        "surname": "Davis",
         "number": "23",
         "position": "PF",
-        "height": "6' 6\"",
-        "weight": "240 lbs",
-        "birthDate": "1990-03-04",
-        "birthPlace": "Saginaw, Michigan, United States",
+        "height": "6' 10\"",
+        "weight": "253 lbs",
+        "birthDate": "1993-03-11",
+        "birthPlace": "Chicago, Illinois, United States",
         "experience": "14 yrs"
       },
       {
@@ -3822,18 +3846,6 @@
         "birthDate": "1992-12-01",
         "birthPlace": "Seattle, Washington, United States",
         "experience": "N/A"
-      },
-      {
-        "id": 877869,
-        "name": "Kristaps",
-        "surname": "Porzingis",
-        "number": "7",
-        "position": "PF",
-        "height": "7' 2\"",
-        "weight": "240 lbs",
-        "birthDate": "1995-08-02",
-        "birthPlace": "Liepaja, Latvia",
-        "experience": "11 yrs"
       },
       {
         "id": 946801,
@@ -3906,18 +3918,6 @@
         "birthDate": "1999-11-22",
         "birthPlace": "Los Angeles, California, United States",
         "experience": "N/A"
-      },
-      {
-        "id": 1231366,
-        "name": "Moses",
-        "surname": "Moody",
-        "number": "4",
-        "position": "SF",
-        "height": "6' 5\"",
-        "weight": "217 lbs",
-        "birthDate": "2002-05-31",
-        "birthPlace": "Little Rock, Arkansas, United States",
-        "experience": "5 yrs"
       },
       {
         "id": 1231638,
@@ -4586,212 +4586,6 @@
         "experience": "1 yr"
       }
     ],
-    "10": [
-      {
-        "id": 329525,
-        "name": "Kevin",
-        "surname": "Durant",
-        "number": "7",
-        "position": "SF",
-        "height": "6' 11\"",
-        "weight": "234 lbs",
-        "birthDate": "1988-09-29",
-        "birthPlace": "Washington, District of Columbia, United States",
-        "experience": "19 yrs"
-      },
-      {
-        "id": 679478,
-        "name": "Steven",
-        "surname": "Adams",
-        "number": "12",
-        "position": "C",
-        "height": "6' 11\"",
-        "weight": "279 lbs",
-        "birthDate": "1993-07-20",
-        "birthPlace": "Rotorua, New Zealand",
-        "experience": "13 yrs"
-      },
-      {
-        "id": 697132,
-        "name": "Marcus",
-        "surname": "Smart",
-        "number": "36",
-        "position": "PG",
-        "height": "6' 3\"",
-        "weight": "220 lbs",
-        "birthDate": "1994-03-06",
-        "birthPlace": "Flower Mound, Texas, United States",
-        "experience": "12 yrs"
-      },
-      {
-        "id": 707832,
-        "name": "Fred",
-        "surname": "VanVleet",
-        "number": "5",
-        "position": "PG",
-        "height": "6' 0\"",
-        "weight": "213 lbs",
-        "birthDate": "1994-02-25",
-        "birthPlace": "Rockford, Illinois, United States",
-        "experience": "N/A"
-      },
-      {
-        "id": 830647,
-        "name": "Clint",
-        "surname": "Capela",
-        "number": "30",
-        "position": "C",
-        "height": "6' 10\"",
-        "weight": "256 lbs",
-        "birthDate": "1994-05-18",
-        "birthPlace": "Geneva, Switzerland",
-        "experience": "12 yrs"
-      },
-      {
-        "id": 830648,
-        "name": "Bogdan",
-        "surname": "Bogdanovic",
-        "number": "31",
-        "position": "SG",
-        "height": "6' 5\"",
-        "weight": "231 lbs",
-        "birthDate": "1992-08-18",
-        "birthPlace": "Belgrade, Serbia",
-        "experience": "12 yrs"
-      },
-      {
-        "id": 844040,
-        "name": "Jae'Sean",
-        "surname": "Tate",
-        "number": "8",
-        "position": "SF",
-        "height": "6' 4\"",
-        "weight": "239 lbs",
-        "birthDate": "1995-10-28",
-        "birthPlace": "Toledo, Ohio, United States",
-        "experience": "N/A"
-      },
-      {
-        "id": 1175089,
-        "name": "Oscar",
-        "surname": "Tshiebwe",
-        "number": "9",
-        "position": "C",
-        "height": "6' 8\"",
-        "weight": "270 lbs",
-        "birthDate": "1999-11-27",
-        "birthPlace": "Lubumbashi, Congo",
-        "experience": "N/A"
-      },
-      {
-        "id": 1176631,
-        "name": "Isaiah",
-        "surname": "Crawford",
-        "number": "27",
-        "position": "SF",
-        "height": "6' 6\"",
-        "weight": "225 lbs",
-        "birthDate": "2001-11-01",
-        "birthPlace": "Fort Worth, Texas, United States",
-        "experience": "N/A"
-      },
-      {
-        "id": 1235198,
-        "name": "Tari",
-        "surname": "Eason",
-        "number": "17",
-        "position": "SF",
-        "height": "6' 8\"",
-        "weight": "229 lbs",
-        "birthDate": "2001-05-10",
-        "birthPlace": "Portsmouth, Virginia, United States",
-        "experience": "4 yrs"
-      },
-      {
-        "id": 1323508,
-        "name": "Alperen",
-        "surname": "Sengun",
-        "number": "28",
-        "position": "C",
-        "height": "6' 11\"",
-        "weight": "271 lbs",
-        "birthDate": "2002-07-25",
-        "birthPlace": "Giresun, Turkiye",
-        "experience": "5 yrs"
-      },
-      {
-        "id": 1342755,
-        "name": "Jabari",
-        "surname": "Smith Jr.",
-        "number": "10",
-        "position": "PF",
-        "height": "6' 11\"",
-        "weight": "231 lbs",
-        "birthDate": "2003-05-13",
-        "birthPlace": "Fayetteville, Georgia, United States",
-        "experience": "4 yrs"
-      },
-      {
-        "id": 1405696,
-        "name": "Julian",
-        "surname": "Phillips",
-        "number": "3",
-        "position": "SF",
-        "height": "6' 7\"",
-        "weight": "205 lbs",
-        "birthDate": "2003-11-05",
-        "birthPlace": "Killeen, Texas, United States",
-        "experience": "3 yrs"
-      },
-      {
-        "id": 1408145,
-        "name": "Quadir",
-        "surname": "Copeland",
-        "number": "25",
-        "position": "PG",
-        "height": "6' 5\"",
-        "weight": "214 lbs",
-        "birthDate": "2003-09-01",
-        "birthPlace": "Philadelphia, Pennsylvania, United States",
-        "experience": "N/A"
-      },
-      {
-        "id": 1408255,
-        "name": "Bruce",
-        "surname": "Thornton",
-        "number": "2",
-        "position": "PG",
-        "height": "6' 0\"",
-        "weight": "229 lbs",
-        "birthDate": "2003-09-14",
-        "birthPlace": "Fairburn, Georgia, United States",
-        "experience": "Rookie"
-      },
-      {
-        "id": 1429337,
-        "name": "Amen",
-        "surname": "Thompson",
-        "number": "1",
-        "position": "PG",
-        "height": "6' 7\"",
-        "weight": "227 lbs",
-        "birthDate": "2003-01-30",
-        "birthPlace": "Oakland, California, United States",
-        "experience": "3 yrs"
-      },
-      {
-        "id": 1465031,
-        "name": "Reed",
-        "surname": "Sheppard",
-        "number": "15",
-        "position": "SG",
-        "height": "6' 2\"",
-        "weight": "189 lbs",
-        "birthDate": "2004-06-24",
-        "birthPlace": "London, Kentucky, United States",
-        "experience": "2 yrs"
-      }
-    ],
     "6": [
       {
         "id": 551768,
@@ -5008,6 +4802,212 @@
         "birthDate": "2006-12-21",
         "birthPlace": "Newport, Maine, United States",
         "experience": "1 yr"
+      }
+    ],
+    "10": [
+      {
+        "id": 329525,
+        "name": "Kevin",
+        "surname": "Durant",
+        "number": "7",
+        "position": "SF",
+        "height": "6' 11\"",
+        "weight": "234 lbs",
+        "birthDate": "1988-09-29",
+        "birthPlace": "Washington, District of Columbia, United States",
+        "experience": "19 yrs"
+      },
+      {
+        "id": 679478,
+        "name": "Steven",
+        "surname": "Adams",
+        "number": "12",
+        "position": "C",
+        "height": "6' 11\"",
+        "weight": "279 lbs",
+        "birthDate": "1993-07-20",
+        "birthPlace": "Rotorua, New Zealand",
+        "experience": "13 yrs"
+      },
+      {
+        "id": 697132,
+        "name": "Marcus",
+        "surname": "Smart",
+        "number": "36",
+        "position": "PG",
+        "height": "6' 3\"",
+        "weight": "220 lbs",
+        "birthDate": "1994-03-06",
+        "birthPlace": "Flower Mound, Texas, United States",
+        "experience": "12 yrs"
+      },
+      {
+        "id": 707832,
+        "name": "Fred",
+        "surname": "VanVleet",
+        "number": "5",
+        "position": "PG",
+        "height": "6' 0\"",
+        "weight": "213 lbs",
+        "birthDate": "1994-02-25",
+        "birthPlace": "Rockford, Illinois, United States",
+        "experience": "N/A"
+      },
+      {
+        "id": 830647,
+        "name": "Clint",
+        "surname": "Capela",
+        "number": "30",
+        "position": "C",
+        "height": "6' 10\"",
+        "weight": "256 lbs",
+        "birthDate": "1994-05-18",
+        "birthPlace": "Geneva, Switzerland",
+        "experience": "12 yrs"
+      },
+      {
+        "id": 830648,
+        "name": "Bogdan",
+        "surname": "Bogdanovic",
+        "number": "31",
+        "position": "SG",
+        "height": "6' 5\"",
+        "weight": "231 lbs",
+        "birthDate": "1992-08-18",
+        "birthPlace": "Belgrade, Serbia",
+        "experience": "12 yrs"
+      },
+      {
+        "id": 844040,
+        "name": "Jae'Sean",
+        "surname": "Tate",
+        "number": "8",
+        "position": "SF",
+        "height": "6' 4\"",
+        "weight": "239 lbs",
+        "birthDate": "1995-10-28",
+        "birthPlace": "Toledo, Ohio, United States",
+        "experience": "N/A"
+      },
+      {
+        "id": 1175089,
+        "name": "Oscar",
+        "surname": "Tshiebwe",
+        "number": "9",
+        "position": "C",
+        "height": "6' 8\"",
+        "weight": "270 lbs",
+        "birthDate": "1999-11-27",
+        "birthPlace": "Lubumbashi, Congo",
+        "experience": "N/A"
+      },
+      {
+        "id": 1176631,
+        "name": "Isaiah",
+        "surname": "Crawford",
+        "number": "27",
+        "position": "SF",
+        "height": "6' 6\"",
+        "weight": "225 lbs",
+        "birthDate": "2001-11-01",
+        "birthPlace": "Fort Worth, Texas, United States",
+        "experience": "N/A"
+      },
+      {
+        "id": 1235198,
+        "name": "Tari",
+        "surname": "Eason",
+        "number": "17",
+        "position": "SF",
+        "height": "6' 8\"",
+        "weight": "229 lbs",
+        "birthDate": "2001-05-10",
+        "birthPlace": "Portsmouth, Virginia, United States",
+        "experience": "4 yrs"
+      },
+      {
+        "id": 1323508,
+        "name": "Alperen",
+        "surname": "Sengun",
+        "number": "28",
+        "position": "C",
+        "height": "6' 11\"",
+        "weight": "271 lbs",
+        "birthDate": "2002-07-25",
+        "birthPlace": "Giresun, Turkiye",
+        "experience": "5 yrs"
+      },
+      {
+        "id": 1342755,
+        "name": "Jabari",
+        "surname": "Smith Jr.",
+        "number": "10",
+        "position": "PF",
+        "height": "6' 11\"",
+        "weight": "231 lbs",
+        "birthDate": "2003-05-13",
+        "birthPlace": "Fayetteville, Georgia, United States",
+        "experience": "4 yrs"
+      },
+      {
+        "id": 1405696,
+        "name": "Julian",
+        "surname": "Phillips",
+        "number": "3",
+        "position": "SF",
+        "height": "6' 7\"",
+        "weight": "205 lbs",
+        "birthDate": "2003-11-05",
+        "birthPlace": "Killeen, Texas, United States",
+        "experience": "3 yrs"
+      },
+      {
+        "id": 1408145,
+        "name": "Quadir",
+        "surname": "Copeland",
+        "number": "25",
+        "position": "PG",
+        "height": "6' 5\"",
+        "weight": "214 lbs",
+        "birthDate": "2003-09-01",
+        "birthPlace": "Philadelphia, Pennsylvania, United States",
+        "experience": "N/A"
+      },
+      {
+        "id": 1408255,
+        "name": "Bruce",
+        "surname": "Thornton",
+        "number": "2",
+        "position": "PG",
+        "height": "6' 0\"",
+        "weight": "229 lbs",
+        "birthDate": "2003-09-14",
+        "birthPlace": "Fairburn, Georgia, United States",
+        "experience": "Rookie"
+      },
+      {
+        "id": 1429337,
+        "name": "Amen",
+        "surname": "Thompson",
+        "number": "1",
+        "position": "PG",
+        "height": "6' 7\"",
+        "weight": "227 lbs",
+        "birthDate": "2003-01-30",
+        "birthPlace": "Oakland, California, United States",
+        "experience": "3 yrs"
+      },
+      {
+        "id": 1465031,
+        "name": "Reed",
+        "surname": "Sheppard",
+        "number": "15",
+        "position": "SG",
+        "height": "6' 2\"",
+        "weight": "189 lbs",
+        "birthDate": "2004-06-24",
+        "birthPlace": "London, Kentucky, United States",
+        "experience": "2 yrs"
       }
     ],
     "29": [
